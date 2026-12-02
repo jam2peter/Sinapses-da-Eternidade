@@ -128,6 +128,40 @@ final class VersionedStore {
         $p['visibility']='private';$p['approval']='draft';$p['restored_from']=$old;
         return $this->append($id,$expected,$p);
     }
+
+    // Internal administrative queries: bounded cursor pagination, no public route.
+    public function browse(string $kind,string $after=''): array {
+        self::need(in_array($kind,['node','edge'],true)&&($after===''||self::id($after)),'INVALID_FILTER');
+        $rows=$this->query('SELECT e.id,e.kind,e.head_revision,r.payload,r.sha256 FROM sde_entities e JOIN sde_revisions r ON r.entity_id=e.id AND r.revision_no=e.head_revision WHERE e.kind=? AND e.id>? ORDER BY e.id LIMIT 51',[$kind,$after])->fetchAll(PDO::FETCH_ASSOC);
+        foreach($rows as &$row)$row=$this->decodeRecord($row);
+        unset($row);
+        return $rows;
+    }
+    private function decodeRecord(array $row): array {
+        self::need(hash_equals($row['sha256'],hash('sha256',$row['payload'])),'REVISION_DIGEST_MISMATCH');
+        $p=json_decode($row['payload'],true,512,JSON_THROW_ON_ERROR);
+        self::need(is_array($p)&&($p['number']??null)===(int)$row['head_revision'],'REVISION_NUMBER_MISMATCH');
+        unset($row['sha256']);
+        $row['head_revision']=(int)$row['head_revision'];
+        $row['payload']=$p;
+        return $row;
+    }
+    public function record(string $id,?int $revision=null): array {
+        self::need(self::id($id)&&($revision===null||$revision>0),'INVALID_ID');
+        $sql='SELECT e.id,e.kind,r.revision_no AS head_revision,r.payload,r.sha256 FROM sde_entities e JOIN sde_revisions r ON r.entity_id=e.id AND r.revision_no='.($revision===null?'e.head_revision':'?').' WHERE e.id=?';
+        $row=$this->query($sql,$revision===null?[$id]:[$revision,$id])->fetch(PDO::FETCH_ASSOC);
+        self::need($row!==false,'ENTITY_NOT_FOUND');
+        return $this->decodeRecord($row);
+    }
+    public function recentRevisions(string $id): array {
+        self::need(self::id($id),'INVALID_ID');
+        return array_map('intval',$this->query('SELECT revision_no FROM sde_revisions WHERE entity_id=? ORDER BY revision_no DESC LIMIT 50',[$id])->fetchAll(PDO::FETCH_COLUMN));
+    }
+    public function types(string $kind): array {
+        self::need(in_array($kind,['node','edge'],true),'INVALID_KIND');
+        return $this->query('SELECT code FROM sde_types WHERE kind=? ORDER BY code',[$kind])->fetchAll(PDO::FETCH_COLUMN);
+    }
+
     // Conservative current eligibility; no public content or endpoint.
     public function publicIds(): array {
         self::need(!$this->db->inTransaction(),'NESTED_TRANSACTION');

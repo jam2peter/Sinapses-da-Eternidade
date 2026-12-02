@@ -5,3 +5,5 @@ V-003: inspeção estática seletiva dos arquivos listados em REQUISITOS.md; 34 
 V-004: testes de aplicação, autorização, privacidade, carga, backup, restauração, integração, deploy e HTTPS pendentes. Nenhuma migração ou deploy realizado.
 
 V-005: readback dos 13 arquivos de governança e integração no commit 762aabdeb9f89a5931f4e047e3d50f33fc3ef016 confirmado; todos não vazios e protocolo com blob original. README e AGENTS preservaram o conteúdo existente com seção adicional. F00 documental validada; testes de aplicação não executados.
+
+V-006: comparação tecnológica e diagnóstico de infraestrutura publicados e readback exato confirmado no ciclo F01 (f053b928b7d43f047dd76ba3cc21324e39437a47). Status combinado sem registros; runs via integração limitados a PR e vazios; CI não verificado. Web não acessou endpoint público; não há código HTTP confirmado. Não houve teste de carga, medição do host ou deploy.

@@ -24,3 +24,5 @@ Atualização 02/12/2026: T04 entregue no escopo preliminar, PR #8; F02 definiti
 Atualização: T02 validada no escopo experimental; T03 código e QA aprovados, instalação legítima pendente; T06 diretório Drive validado. Priorizar T15 e desenho/testes reversíveis de persistência e recuperação enquanto T03 estiver bloqueada; T05 real depende de host, isolamento e backup/restore.
 
 T16 validada: backup e restauração experimental no MySQL descartável (PR #11). F02 definitiva e T05 continuam bloqueadas. Próxima entrega independente: T15 ou persistência versionada do contrato T04 em runner hospedado, sem produção.
+
+Decisão do proprietário 02/12/2026: MariaDB para desenvolvimento e homologação, migração ao banco definitivo após implementação. T17 validada (PR #13). F02 de desenvolvimento iniciada; T18 READY, T07 depende de T18 e não do banco real. T03/T05 integração final diferida; F11 mantém gates de implantação, isolamento, recuperação e autorização. Próximo ciclo T18.

@@ -12,3 +12,6 @@ Diagnóstico documental e matriz publicados e conferidos em f053b928b7d43f047dd7
 
 ## Atualização — acesso MySQL
 Conectividade do banco da infraestrutura JamPeter confirmada por Site Control /site health, run 46813864868 (database=PASS, HTTP 200, GET OIDC). Acesso indireto por operações allowlisted, não SQL livre. Permanecem pendentes versão, grants/esquema exclusivo, limites e CI do Sinapses. F01 em andamento; ver INFRAESTRUTURA.md e VALIDACAO.md.
+
+## Ciclo F01 — piloto de persistência
+PR #3 em rascunho: esquema experimental de oito tabelas e testes MySQL 8 descartável em branch pilot/f01-mysql-graph, head 1e24d48c348d808845635523d088c96f7caf2a80. CI existente validada no run 46814882422 (success); teste MySQL específico sem resultado recuperável. Versão e grants da hospedagem ainda pendentes; não foi localizada operação allowlisted de diagnóstico detalhado. Ver PILOTO_MYSQL.md. F01 continua; sem merge, banco de produção ou migração.

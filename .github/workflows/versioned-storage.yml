@@ -6,6 +6,7 @@ on:
       - 'tests/storage/**'
       - 'app/auth/**'
       - 'app/public/**'
+      - 'app/admin/**'
       - 'tests/auth/**'
       - '.github/workflows/versioned-storage.yml'
   push:
@@ -15,6 +16,7 @@ on:
       - 'tests/storage/**'
       - 'app/auth/**'
       - 'app/public/**'
+      - 'app/admin/**'
       - 'tests/auth/**'
       - '.github/workflows/versioned-storage.yml'
   workflow_dispatch:
@@ -75,6 +77,7 @@ jobs:
           db sinapses_storage_ci -e "INSERT INTO sde_schema_migrations VALUES (1,'$digest')"
           db sinapses_storage_ci < app/storage/migrations/002_auth.sql
           db -e 'CREATE DATABASE sinapses_web_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
+          db sinapses_web_ci < app/storage/migrations/001_initial.sql
           db sinapses_web_ci < app/storage/migrations/002_auth.sql
           digest2="$(sha256sum app/storage/migrations/002_auth.sql | cut -d ' ' -f1)"
           db sinapses_storage_ci -e "INSERT INTO sde_schema_migrations VALUES (2,'$digest2')"
@@ -114,6 +117,22 @@ jobs:
           GRANT INSERT ON sinapses_web_ci.sde_users TO 'sde_bootstrap_ci'@'127.0.0.1';
           GRANT SELECT, UPDATE(password_hash,must_change,temporary_until,password_version,failed_attempts,locked_until) ON sinapses_web_ci.sde_users TO 'sde_auth_ci'@'127.0.0.1';
           GRANT SELECT, INSERT, DELETE ON sinapses_web_ci.sde_auth_sessions TO 'sde_auth_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_web_ci.sde_schema_migrations TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_web_ci.sde_types TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_web_ci.sde_entities TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_web_ci.sde_revisions TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_web_ci.sde_dependencies TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_web_ci.sde_schema_migrations TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_web_ci.sde_types TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_web_ci.sde_entities TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_web_ci.sde_revisions TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_web_ci.sde_dependencies TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT INSERT, UPDATE(head_revision) ON sinapses_web_ci.sde_entities TO 'sde_runtime_ci'@'localhost';
+          GRANT INSERT, UPDATE(head_revision) ON sinapses_web_ci.sde_entities TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT INSERT(entity_id,revision_no,kind,type_code,payload,sha256) ON sinapses_web_ci.sde_revisions TO 'sde_runtime_ci'@'localhost';
+          GRANT INSERT(entity_id,revision_no,kind,type_code,payload,sha256) ON sinapses_web_ci.sde_revisions TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT INSERT ON sinapses_web_ci.sde_dependencies TO 'sde_runtime_ci'@'localhost';
+          GRANT INSERT ON sinapses_web_ci.sde_dependencies TO 'sde_runtime_ci'@'127.0.0.1';
           SQL
       - name: Run integration suite using restricted application account
         env:
@@ -131,4 +150,5 @@ jobs:
           SDE_HTTP_TEST: '1'
         run: |
           php -l app/public/index.php
+          php -l app/admin/knowledge.php
           python3 tests/auth/web_integration.py

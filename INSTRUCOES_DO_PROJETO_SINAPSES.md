@@ -85,3 +85,6 @@ O protocolo mestre não deve ser duplicado integralmente nas instruções do Cha
 ## 10. Transição de repositório e integração
 
 O repositório anterior ID 1480209155 não é mais acessível pela integração. O repositório atual tem ID 1480227654 e contém snapshot do legado no commit 51b447f41d850ed583f23671eda942e9ec6a13f3. Não confundir os históricos. Preservar as regras de AGENTS.md, studies/estudos/AGENTS.md e docs/INTEGRATION.md; autoridade editorial e de produção continua na infraestrutura central até transição validada. Protocolo mestre governa o desenvolvimento do projeto, mas não autoriza publicação editorial nem migração de dados vivos. Consultar issues #1 e #2.
+
+## 11. Execução autônoma contínua (autorização 02/12/2026)
+Leia também [docs/PROTOCOLO_EXECUCAO_AUTONOMA.md](docs/PROTOCOLO_EXECUCAO_AUTONOMA.md), [PLAN.md](PLAN.md), [STATE.md](STATE.md), [TASKS.md](TASKS.md) e o último checkpoint. Esta rotina é padrão em toda sessão e retomada: selecionar tarefa executável, realizar e validar, persistir resultados e avançar sem pedir aprovação ordinária. O agendamento horário retoma o trabalho dentro dos limites do ambiente; salvar estado ao final de cada execução e a cada 60 minutos de execução ativa mensurável. Respeitar gates de segurança, publicação e permissões do mestre, não duplicar execução concorrente. Consulte a Issue #4 para controle da automação.

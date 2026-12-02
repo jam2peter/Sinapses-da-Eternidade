@@ -12,3 +12,5 @@ Registre cada ciclo com horário, tarefa, ação, resultado, SHA/evidências, im
 - 02/12/2026 04:34 BRT: primeira execução horária concluída em aproximadamente 18s de duração registrada; sem implementação. Ciclo manual independente T04: PR #8 integrado 60279a77fd2015fd18f3d82009c14090f1640c46, 16 novos testes PASS, ECC PASS; documentação e estado atualizados; sem mudança em produção.
 
 - 02/12/2026 05:11 BRT: T02 concluída, PR #9 integrado 05ce334c9522f14b70351b7e6ff78b901cbe5da9; MySQL local no runner Ubuntu 24.04, 111005 nós/555005 arestas acumulados, 3 BENCH e MYSQL_GRAPH_PILOT PASS; CI/ECC success; visibilidade pública confirmada. Sem escrita em produção.
+
+- 02/12/2026: T03 extensão host-side preparada e QA específica aprovada, PR central #551 com 7 workflows success. Bloqueio de instalação legítima permanece. T06 executada independentemente: pasta própria criada no Drive, readback e acesso privado confirmados. Sem arquivos importados, segredos ou alterações em produção.

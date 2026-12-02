@@ -12,3 +12,6 @@ Antes de qualquer atividade substantiva, leia integralmente `INSTRUCOES_DO_PROJE
 
 ## Execução autônoma e retomada
 Rotina padrão aprovada em 02/12/2026: docs/PROTOCOLO_EXECUCAO_AUTONOMA.md. Consulte PLAN.md, STATE.md, TASKS.md e último registro em CHECKPOINTS/. Avance automaticamente nas tarefas independentes, preserve evidências, atualize registros, não aguarde comandos ordinários. Cada ciclo deve verificar concorrência, autorização, SHA, testes e impedimentos. Não presumir disponibilidade contínua de executor nem afrouxar gates de segurança/publicação.
+
+## Engenharia de agentes e qualidade (ECC)
+Aplicar os procedimentos de TDD, revisão, mínimo privilégio e validação descritos em `docs/ECC.md`. A auditoria AgentShield é complementar, limitada a configurações selecionadas, sem autofix ou segredos; não substitui testes funcionais, Quality Gate, autorização ou readback. Não declarar execução de agentes independentes se foram apenas funções da sessão.

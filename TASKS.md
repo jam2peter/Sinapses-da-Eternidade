@@ -23,5 +23,6 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T18 | Persistência versionada portável de desenvolvimento | T04,T17 | VALIDATED | PR #15, run 46911774582, 23 PASS por engine |
 | T19 | Admin inicial e troca obrigatória de senha | T18 | VALIDATED | PR #17 integrado, run 46917219937 PASS em MariaDB/MySQL |
 | T07a | Interface web de primeiro acesso | T19 | VALIDATED | PR #19, run 46920664077, 22 verificações por engine |
+| T20 | Publicação inicial de acesso no site | T07a, runtime e publicador | BLOCKED | Web #556: admin.status 503 database_unavailable; PR #557 draft; sem deploy |
 
 Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.

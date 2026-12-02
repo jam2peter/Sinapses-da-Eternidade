@@ -1,0 +1,63 @@
+name: Sinapses MariaDB homologation
+on:
+  pull_request:
+    paths:
+      - 'experiments/mysql-graph/**'
+      - '.github/workflows/mariadb-homologation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/mysql-graph/**'
+      - '.github/workflows/mariadb-homologation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mariadb-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare native MariaDB on disposable GitHub runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          sudo systemctl stop mysql.service || true
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y mariadb-server mariadb-client php-mysql
+          sudo systemctl start mariadb.service
+          sudo mariadb --protocol=socket --batch --skip-column-names -e 'SELECT VERSION()' | grep -E '^10\.11\.[0-9]+.*MariaDB'
+          php -m | grep -qi '^pdo_mysql$'
+          echo MARIADB_RUNNER_LOCAL=PASS
+      - name: Initialize only synthetic disposable schemas
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo mariadb --protocol=socket <<'SQL'
+          CREATE DATABASE sinapses_pilot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+          CREATE DATABASE sinapses_backup_source CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+          CREATE DATABASE sinapses_backup_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+          CREATE USER 'pilot'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'pilot'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT ALL PRIVILEGES ON sinapses_pilot.* TO 'pilot'@'localhost';
+          GRANT ALL PRIVILEGES ON sinapses_pilot.* TO 'pilot'@'127.0.0.1';
+          CREATE USER 'backup_pilot'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'backup_pilot'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT ALL PRIVILEGES ON sinapses_backup_source.* TO 'backup_pilot'@'localhost';
+          GRANT ALL PRIVILEGES ON sinapses_backup_restore.* TO 'backup_pilot'@'localhost';
+          GRANT ALL PRIVILEGES ON sinapses_backup_source.* TO 'backup_pilot'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON sinapses_backup_restore.* TO 'backup_pilot'@'127.0.0.1';
+          SQL
+          MYSQL_PWD=synthetic-ci-only mariadb --protocol=tcp -h 127.0.0.1 -P 3306 -u pilot sinapses_pilot --batch --skip-column-names -e 'SELECT 1' | grep -x 1
+          echo MARIADB_AUTH_SELECT_ONE=PASS
+      - name: Run existing graph pilot unchanged
+        run: php experiments/mysql-graph/pilot.php
+      - name: Run existing backup and restore pilot unchanged
+        env:
+          SDE_DISPOSABLE_BACKUP_TEST: '1'
+        run: php experiments/mysql-graph/backup_restore.php
+      - name: Confirm all MariaDB homologation gates
+        run: echo MARIADB_HOMOLOGATION=PASS

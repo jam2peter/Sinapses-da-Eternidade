@@ -10,4 +10,6 @@
 | E06 | Modelo definitivo e aplicação | fases F02–F11 | Pendentes |
 | E07 | ECC AgentShield e práticas de engenharia | docs/ECC.md, AGENTS.md, .github/workflows/ecc-agentshield.yml, PR #6 | Integrada; auditoria inicial PASS com cobertura limitada |
 | E08 | Contrato lógico v1 e testes | docs/CONTRATO_DADOS.md, experiments/ontology/contract.py, tests/estudos/test_knowledge_contract.py, PR #8 | Integrado; 16 testes novos PASS, escopo sintético |
+| E09 | Extensão de diagnóstico host-side | PR central #551 | Fonte validada, 7 workflows PASS; draft, sem instalação real |
+| E10 | Diretório independente Google Drive | Pasta Sinapses da Eternidade na raiz do Drive do proprietário | VALIDATED: criação, readback, acesso privado; URL não publicada |
 Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada entrega. Nenhuma implantação da nova aplicação ocorreu.

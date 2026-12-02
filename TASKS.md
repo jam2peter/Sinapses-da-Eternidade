@@ -1,0 +1,20 @@
+# Fila de tarefas
+Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED sem evidência.
+| ID | Entrega | Dependência | Estado | Evidência / condição de aceite |
+|---|---|---|---|---|
+| T00 | Governança inicial | — | VALIDATED | protocolo 001 e readback 13 arquivos, checkpoint 762aabd |
+| T01 | Inventário, matriz e infraestrutura Web | T00 | VALIDATED | docs/REQUISITOS.md, MATRIZ_TECNOLOGICA.md, INVENTARIO_JAMPETER_WEB.md; validação documental |
+| T02 | CI do piloto SQL isolado | T01 | READY | PR #3, log do workflow MySQL específico; corrigir acionamento se necessário |
+| T03 | Diagnóstico host-side, versão e grants | T01 | READY | Web #549; externo TCP_CONNECTION_FAILED, não repetir; operação específica autorizada com saída sanitizada |
+| T04 | Ontologia e contrato de dados preliminar | T01 | READY | R02/R03/R06/R07/R10; tipos, cardinalidades, revisões, ACL, fontes, validação sintética |
+| T05 | Arquitetura definitiva e esquema exclusivo | T02,T03,T04 | BLOCKED | isolamento, versão, backup/restore, credenciais próprias e migração testada |
+| T06 | Diretório Drive independente | T00 | READY | busca por pasta existente, criar apenas se ausente; acesso privado e readback |
+| T07 | CRUD informações/sinapses e revisão | T05 | PENDING | testes de permissões, concorrência e histórico |
+| T08 | Arquivos, links, biblioteca e bibliografia | T07 | PENDING | R04/R05, licença, hash, citações/exportação |
+| T09 | Pesquisa, grafo 2D/3D e mobile | T07,T08 | PENDING | R08/R11/R13; filtros, caminhos, acessibilidade e carga |
+| T10 | IA, agentes e investigações | T07,T08,T09 | PENDING | R09/R10; rastreabilidade e revisão humana |
+| T11 | Editorial, amostra importada e exportação | T07–T10 | PENDING | R12/R16; preservar originais e aprovações |
+| T12 | Homologação, auditoria, publicação aprovada | T05–T11 | PENDING | R01–R18 e seções 20/23, segurança, backup, release/HTTPS |
+| T13 | Rotina autônoma e checkpoints | T00 | IN_PROGRESS | issue #4, arquivos, agendamento e execução comprovada |
+
+Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.

@@ -18,3 +18,5 @@ Revisão operacional 001 — 02/12/2026. Especificação: [PROMPT.md](PROMPT.md)
 | F12 | Evolução pós-MVP | F11 | Futuro |
 
 Frentes atuais independentes: diagnóstico host-side e CI do piloto; ontologia/contrato de dados preliminar sem provisionamento; organização de documentação/Drive sem dados privados compartilhados. Priorizar desbloqueio crítico e entregas verificáveis. A cada ciclo revisar critérios, dependências e lacunas. Conclusão inicial exige R01–R18 e critérios das seções 20, 23, auditoria e aprovação aplicável, não apenas código.
+
+Atualização 02/12/2026: T04 entregue no escopo preliminar, PR #8; F02 definitiva permanece pendente dos resultados de T02/T03 e provisionamento T05. Próximas frentes: recuperar evidência específica do piloto MySQL, diagnóstico host-side, diretório Drive independente (T06) e ampliação ECC (T15). A primeira retomada agendada foi registrada, mas não produziu entrega; corrigir efetividade do ciclo T13 sem criar automações duplicadas.

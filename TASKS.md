@@ -5,7 +5,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T00 | Governança inicial | — | VALIDATED | protocolo 001 e readback 13 arquivos, checkpoint 762aabd |
 | T01 | Inventário, matriz e infraestrutura Web | T00 | VALIDATED | docs/REQUISITOS.md, MATRIZ_TECNOLOGICA.md, INVENTARIO_JAMPETER_WEB.md; validação documental |
 | T02 | CI do piloto SQL isolado | T01 | VALIDATED | PR #9, merge 05ce334c9522f14b70351b7e6ff78b901cbe5da9; run 46838868698/job 143314029070, MYSQL_GRAPH_PILOT PASS; 3 BENCH, 111005 nós/555005 arestas; escopo experimental |
-| T03 | Diagnóstico host-side, versão e grants | T01 | BLOCKED | custódia 4/4 PASS run 46892137234; diagnóstico 46892249366 TCP_CONNECTION_FAILED antes da autenticação; extensão host-side pendente |
+| T03 | Diagnóstico host-side, versão e grants | T01 | BLOCKED | custódia 4/4 PASS; TCP_CONNECTION_FAILED; segundo HTTPS 46895973129 REDIRECT_PATH_UNRECOGNIZED; login não confirmado |
 | T04 | Ontologia e contrato de dados preliminar | T01 | VALIDATED | PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; 16 testes sintéticos PASS; não schema definitivo |
 | T05 | Arquitetura definitiva e esquema exclusivo | T02,T03,T04 | BLOCKED | isolamento, versão, backup/restore, credenciais próprias e migração testada |
 | T06 | Diretório Drive independente | T00 | VALIDATED | criação e readback autenticados, acesso privado confirmado; ID/URL omitidos do Git público |
@@ -18,5 +18,6 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T13 | Rotina autônoma e checkpoints | T00 | IN_PROGRESS | agendamento ativo; primeira execução completed, somente leitura; falta comprovar retomada produtiva e checkpoint automático |
 | T14 | Integração inicial ECC | T00 | VALIDATED | Issue #5, PR #6, merge 9eba0ced4cbc7d541c95f19f7e1dd7ff1ac41158; CI e AgentShield PASS, 1 arquivo examinado |
 | T15 | Ampliar cobertura e integridade da auditoria ECC | T14 | READY | identificar arquivos reconhecidos, verificar tarball/dependências e cobertura; manter testes funcionais e segurança independentes |
+| T16 | Backup lógico e restauração do piloto | T02 | VALIDATED | PR #11, run 46899303531, 8 tabelas/10 registros, digest e rollback PASS; escopo experimental |
 
 Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.

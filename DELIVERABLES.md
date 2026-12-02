@@ -8,4 +8,5 @@
 | E04 | Diagnóstico externo | [Web #550](https://github.com/jam2peter/JamPeter-Web-Infrastructure/pull/550) | CI PASS, runtime TCP falhou |
 | E05 | Governança autônoma | arquivos raiz e CHECKPOINTS/ | Documentos conferidos e agendamento ativo; primeira execução agendada ainda não verificada |
 | E06 | Modelo definitivo e aplicação | fases F02–F11 | Pendentes |
+| E07 | ECC AgentShield e práticas de engenharia | docs/ECC.md, AGENTS.md, .github/workflows/ecc-agentshield.yml, PR #6 | Integrada; auditoria inicial PASS com cobertura limitada |
 Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada entrega. Nenhuma implantação da nova aplicação ocorreu.

@@ -18,3 +18,6 @@ Critérios finais: todos requisitos, testes de privacidade, integridade, concorr
 - V-A06: T02 VALIDATED no escopo experimental, PR #9 head 68b18074f3bd846edff7d063422680f82a4b598c, merge 05ce334c9522f14b70351b7e6ff78b901cbe5da9; run 46838868698/job 143314029070 success, MYSQL_GRAPH_PILOT PASS, 3 BENCH, 111005 nós/555005 arestas acumulados, p95 0,533/0,470/0,588 ms; source-quality success, ECC 46838868881 success. Blobs SQL/PHP/workflow idênticos pós-merge. Não valida host, carga real, ACL completa, concorrência ou restauração. Evidências e limites em docs/PILOTO_MYSQL.md.
 
 - V-A07: T03 fonte testada no PR Web #551 head 42cc09ae838dd316ec79d4b9cee9bafea8d5c5fd, run 46840765757/job 143320499688 success, DATABASE_CAPABILITIES_SOURCE_QA=PASS. Fixtures, sem banco real ou deployment. Instalação e diagnóstico real pendentes; T03 não validada integralmente.
+
+- V-A08: T06 VALIDATED no escopo de diretório independente. Busca Drive por nome/termos sem resultados; criação e readback autenticados confirmaram pasta e shared=false, permissão owner somente. Sem importação ou alteração de compartilhamento. Identificador e URL restritos ao proprietário, omitidos deste repositório público.
+- Complemento V-A07: sete workflows do PR central #551 success, incluindo QA específica, ECC e regressões; sem merge ou instalação, diagnóstico real não validado.

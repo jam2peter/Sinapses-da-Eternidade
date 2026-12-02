@@ -1,0 +1,72 @@
+name: Sinapses ECC AgentShield
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  agentshield:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            AGENTS.md
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - name: Install pinned scanner outside checkout
+        shell: bash
+        env:
+          npm_config_audit: 'false'
+          npm_config_fund: 'false'
+        run: |
+          set -euo pipefail
+          node -e 'if(Number(process.versions.node.split(".")[0]) < 20) process.exit(1)'
+          npm install --ignore-scripts --no-save --no-package-lock --prefix "$RUNNER_TEMP/ecc-audit" ecc-agentshield@1.6.0
+          test -f "$RUNNER_TEMP/ecc-audit/node_modules/ecc-agentshield/dist/index.js"
+      - name: Scan selected agent and workflow configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          scan_dir=$(mktemp -d "$RUNNER_TEMP/ecc-scan.XXXXXX")
+          trap 'rm -rf "$scan_dir"' EXIT
+          mkdir -p "$scan_dir/input/.github/workflows"
+          test -f AGENTS.md && test ! -L AGENTS.md
+          cp AGENTS.md "$scan_dir/input/AGENTS.md"
+          find .github/workflows -maxdepth 1 -type f -name '*.yml' -exec cp {} "$scan_dir/input/.github/workflows/" \;
+          find .github/workflows -maxdepth 1 -type f -name '*.yaml' -exec cp {} "$scan_dir/input/.github/workflows/" \;
+          cd "$scan_dir"
+          if ! node "$RUNNER_TEMP/ecc-audit/node_modules/ecc-agentshield/dist/index.js" scan --path "$scan_dir/input" --format json > report.json 2> scanner.stderr; then
+            echo ECC_AGENTSHIELD_STATUS=SCAN_EXIT_NONZERO
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('report.json').read_text())
+          summary = report.get('summary')
+          assert isinstance(summary, dict), 'AGENTSHIELD_REPORT_INVALID'
+          keys = ('filesScanned', 'critical', 'high', 'medium', 'low', 'info')
+          for key in keys:
+              value = summary.get(key)
+              assert type(value) is int and value >= 0, 'AGENTSHIELD_SUMMARY_INVALID'
+          assert isinstance(report.get('findings'), list), 'AGENTSHIELD_FINDINGS_INVALID'
+          print('ECC_AGENTSHIELD_VERSION=1.6.0')
+          print('ECC_AGENTSHIELD_SCOPE=AGENTS_AND_WORKFLOWS')
+          print('ECC_AGENTSHIELD_MODE=READ_ONLY')
+          for key in keys:
+              print(f'ECC_AGENTSHIELD_{key.upper()}={summary[key]}')
+          print('ECC_AGENTSHIELD_REPORT_EXPORTED=NO')
+          print('ECC_AUTOFIX=DISABLED')
+          print('ECC_AGENTSHIELD_STATUS=PASS' if summary['filesScanned'] > 0 else 'ECC_AGENTSHIELD_STATUS=NO_FILES_SCANNED')
+          if summary['filesScanned'] == 0:
+              raise SystemExit(1)
+          PY

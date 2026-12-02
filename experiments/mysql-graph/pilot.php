@@ -73,6 +73,7 @@ $q=$db->prepare('SELECT COUNT(*) FROM pilot_nodes WHERE id=?');
 $q->execute([uid(1,98)]);
 check((int)$q->fetchColumn()===0,'TRANSACTION_ROLLBACK');
 $scenarios=[1000,10000,100000];
+$totalNodes=5; $totalEdges=5;
 foreach ($scenarios as $case=>$n) {
     $nd=10+$case;$ed=20+$case;
     $start=hrtime(true);
@@ -89,6 +90,9 @@ foreach ($scenarios as $case=>$n) {
     }
     $db->commit();
     $ingestMs=(hrtime(true)-$start)/1e6;
+    $totalNodes+=$n; $totalEdges+=5*$n;
+    check((int)$db->query('SELECT COUNT(*) FROM pilot_nodes')->fetchColumn()===$totalNodes,'CUMULATIVE_NODE_COUNT');
+    check((int)$db->query('SELECT COUNT(*) FROM pilot_edges')->fetchColumn()===$totalEdges,'CUMULATIVE_EDGE_COUNT');
     $times=[];
     for ($j=0;$j<20;$j++) {
         $root=uid($nd,($j*97)%$n);
@@ -98,6 +102,6 @@ foreach ($scenarios as $case=>$n) {
         if (count($rows)<2 || count($rows)>100 || $rows[0]['id']!==$root) throw new RuntimeException('BOUNDED_NEIGHBORHOOD FAIL');
     }
     sort($times);
-    printf("BENCH nodes=%d edges=%d ingest_ms=%.1f p50_ms=%.3f p95_ms=%.3f samples=20 limit=100 depth=3\n",$n,5*$n,$ingestMs,$times[9],$times[18]);
+    printf("BENCH nodes=%d edges=%d ingest_ms=%.1f p50_ms=%.3f p95_ms=%.3f samples=20 limit=100 depth=3 total_nodes=%d total_edges=%d\n",$n,5*$n,$ingestMs,$times[9],$times[18],$totalNodes,$totalEdges);
 }
 echo "MYSQL_GRAPH_PILOT PASS\n";

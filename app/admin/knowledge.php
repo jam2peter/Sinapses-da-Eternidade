@@ -88,6 +88,7 @@ function knowledgePage(string $method,string $csrf,string $actor):never{
         if($method==='POST'){
             $action=kString($_POST,'action',16);
             if($action==='save'){
+                if(!in_array(kString($_POST,'type_id',64),$store->types($kind),true))throw new StorageError('INVALID_TYPE');
                 if($id===''){
                     if(kString($_POST,'expected',10)!=='0')throw new StorageError('INVALID_REVISION');
                     $id=kUuid();$store->create($id,$kind,kPayload([],$kind,$actor));
@@ -128,6 +129,7 @@ function knowledgePage(string $method,string $csrf,string $actor):never{
         $p=$view['payload'];
         $s=$nav.'<p class="hint">UUID: '.esc($id).' · Revisão '.$rev.' / '.$current['head_revision'].'</p>';
         $s.='<p>'.esc((string)($p['visibility']??'')).' · '.esc((string)($p['approval']??'')).'</p>';
+        if(is_string($p['modified_by']??null)&&is_string($p['modified_at']??null))$s.='<p class="hint">Alterado por '.esc($p['modified_by']).' · '.esc($p['modified_at']).'</p>';
         $s.='<h2>Histórico recente</h2><p>';
         foreach($store->recentRevisions($id) as $n)$s.='<a href="'.kLink($kind,$id,$n).'">v'.$n.'</a> ';
         $s.='</p><p class="hint">Até 50 revisões recentes. Versões anteriores podem ser consultadas pelo número.</p>';

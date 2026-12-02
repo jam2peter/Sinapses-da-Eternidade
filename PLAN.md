@@ -1,0 +1,20 @@
+# Planejamento dinâmico
+Revisão operacional 001 — 02/12/2026. Especificação: [PROMPT.md](PROMPT.md) e [protocolo vigente](docs/PROTOCOLO_MESTRE.md); rotina: [execução autônoma](docs/PROTOCOLO_EXECUCAO_AUTONOMA.md). Roadmap detalhado em [docs/ROADMAP.md](docs/ROADMAP.md), requisitos R01–R18 em [docs/REQUISITOS.md](docs/REQUISITOS.md). A execução segue dependências, não datas arbitrárias.
+
+| Fase | Entrega | Dependência | Situação |
+|---|---|---|---|
+| F00 | Governança, repositório, protocolo | — | Validada |
+| F01 | Requisitos, comparação, piloto, diagnóstico host | F00 | Em andamento |
+| F02 | Ontologia, modelo e ambiente independente | F01 para arquitetura final; desenho reversível pode avançar | Pendente |
+| F03 | CRUD de nós e sinapses com histórico e ACL | F02 | Pendente |
+| F04 | Biblioteca multimídia | F02–03 | Pendente |
+| F05 | Bibliografia interoperável | F03–04 | Pendente |
+| F06 | Pesquisa e caminhos | F03–05 | Pendente |
+| F07 | Visualização 3D/2D responsiva | F03, F06 | Pendente |
+| F08 | IA e agentes rastreáveis | F03–07 | Pendente |
+| F09 | Janelas de investigação | F03–06 | Pendente |
+| F10 | Editorial e importação controlada | F03–09 | Pendente |
+| F11 | Segurança, restauração, mobile, auditoria, aprovação e publicação | F02–10 | Pendente |
+| F12 | Evolução pós-MVP | F11 | Futuro |
+
+Frentes atuais independentes: diagnóstico host-side e CI do piloto; ontologia/contrato de dados preliminar sem provisionamento; organização de documentação/Drive sem dados privados compartilhados. Priorizar desbloqueio crítico e entregas verificáveis. A cada ciclo revisar critérios, dependências e lacunas. Conclusão inicial exige R01–R18 e critérios das seções 20, 23, auditoria e aprovação aplicável, não apenas código.

@@ -9,7 +9,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T04 | Ontologia e contrato de dados preliminar | T01 | VALIDATED | PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; 16 testes sintéticos PASS; não schema definitivo |
 | T05 | Provisionamento e integração do banco definitivo | T03,T18,T16 | BLOCKED | diferida até implementação/homologação; isolamento, grants, recuperação real e migração |
 | T06 | Diretório Drive independente | T00 | VALIDATED | criação e readback autenticados, acesso privado confirmado; ID/URL omitidos do Git público |
-| T07 | CRUD informações/sinapses e revisão | T18,T19,T07a | READY | próxima entrega T07b: CRUD protegido, histórico e auditoria |
+| T07 | CRUD informações/sinapses e revisão | T18,T19,T07a | IN_PROGRESS | T07b PR #21, CI pendente; auditoria integral e demais requisitos pendentes |
 | T08 | Arquivos, links, biblioteca e bibliografia | T07 | PENDING | R04/R05, licença, hash, citações/exportação |
 | T09 | Pesquisa, grafo 2D/3D e mobile | T07,T08 | PENDING | R08/R11/R13; filtros, caminhos, acessibilidade e carga |
 | T10 | IA, agentes e investigações | T07,T08,T09 | PENDING | R09/R10; rastreabilidade e revisão humana |
@@ -24,5 +24,6 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T19 | Admin inicial e troca obrigatória de senha | T18 | VALIDATED | PR #17 integrado, run 46917219937 PASS em MariaDB/MySQL |
 | T07a | Interface web de primeiro acesso | T19 | VALIDATED | PR #19, run 46920664077, 22 verificações por engine |
 | T20 | Publicação inicial de acesso no site | T07a, runtime e publicador | BLOCKED | Web #556: admin.status 503 database_unavailable; PR #557 draft; sem deploy |
+| T07b | Editor inicial de informações e sinapses | T18,T19,T07a | IN_PROGRESS | PR #21; matriz MariaDB/MySQL pendente |
 
 Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.

@@ -9,4 +9,5 @@
 | E05 | Governança autônoma | arquivos raiz e CHECKPOINTS/ | Documentos conferidos e agendamento ativo; primeira execução agendada ainda não verificada |
 | E06 | Modelo definitivo e aplicação | fases F02–F11 | Pendentes |
 | E07 | ECC AgentShield e práticas de engenharia | docs/ECC.md, AGENTS.md, .github/workflows/ecc-agentshield.yml, PR #6 | Integrada; auditoria inicial PASS com cobertura limitada |
+| E08 | Contrato lógico v1 e testes | docs/CONTRATO_DADOS.md, experiments/ontology/contract.py, tests/estudos/test_knowledge_contract.py, PR #8 | Integrado; 16 testes novos PASS, escopo sintético |
 Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada entrega. Nenhuma implantação da nova aplicação ocorreu.

@@ -21,3 +21,6 @@ Inventário sanitizado importado e conferido em 4d613a7b9997acd0d5a92857f215f02f
 
 ## Ciclo F01 — diagnóstico autenticado
 PR Web #550 integrado (b6baf006f72ab776b5d561ffeb92242ceaece5c0); quatro CI PASS. Comando em Web #549 executado, run 46822844014: TCP_CONNECTION_FAILED, sem escrita ou exposição. Parâmetros protegidos presentes no gate, validade não verificada. MySQL acessível pelo Site Control, mas conexão direta do runner não confirmada. Versão, privilégios e isolamento ainda pendentes; schema não criado. Próximo caminho: diagnóstico fixo host-side por canal oficial, sem contornar controles. F01 em andamento; PR #3 piloto ainda sem run específico recuperado.
+
+## Ciclo T04 — contrato lógico verificável
+Implementação preliminar independente de persistência integrada em 60279a77fd2015fd18f3d82009c14090f1640c46 (PR #8), 16 testes sintéticos novos aprovados, CI e ECC PASS. T04 concluída no escopo preliminar; F01 segue em andamento, F02 definitiva pendente de T02/T03/T05. Primeira retomada agendada registrada como concluída, sem implementação ou checkpoint; T13 permanece em andamento. Sem alteração do host ou MySQL.

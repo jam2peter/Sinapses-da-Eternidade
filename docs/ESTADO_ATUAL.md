@@ -9,3 +9,6 @@ F00 documental concluída: 13 arquivos conferidos no commit 762aabdeb9f89a5931f4
 
 ## Ciclo F01 — pesquisa tecnológica
 Diagnóstico documental e matriz publicados e conferidos em f053b928b7d43f047dd76ba3cc21324e39437a47. Candidato preferencial: PHP/PDO e MySQL/MariaDB InnoDB, condicionado ao host, com grafo lógico e visualização desacoplada. CI sem resultado recuperável; API pública inacessível pela ferramenta; estado vivo e limites do host pendentes. Próxima atividade: obter evidências somente leitura de CI/host e preparar piloto isolado com dados sintéticos, sem provisionar produção.
+
+## Atualização — acesso MySQL
+Conectividade do banco da infraestrutura JamPeter confirmada por Site Control /site health, run 46813864868 (database=PASS, HTTP 200, GET OIDC). Acesso indireto por operações allowlisted, não SQL livre. Permanecem pendentes versão, grants/esquema exclusivo, limites e CI do Sinapses. F01 em andamento; ver INFRAESTRUTURA.md e VALIDACAO.md.

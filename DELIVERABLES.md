@@ -13,4 +13,5 @@
 | E09 | Extensão de diagnóstico host-side | PR central #551 | Fonte validada, 7 workflows PASS; draft, sem instalação real |
 | E10 | Diretório independente Google Drive | Pasta Sinapses da Eternidade na raiz do Drive do proprietário | VALIDATED: criação, readback, acesso privado; URL não publicada |
 | E11 | Backup e restauração experimental | docs/PILOTO_RECUPERACAO.md, experiments/mysql-graph/backup_restore.php, PR #11 | VALIDATED: oito tabelas, digest, rollback e restauração exata; sem produção |
+| E12 | Homologação MariaDB | docs/HOMOLOGACAO_MARIADB.md, .github/workflows/mariadb-homologation.yml, PR #13 | VALIDATED: grafo, recuperação, autenticação local; sem persistência durável ou produção |
 Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada entrega. Nenhuma implantação da nova aplicação ocorreu.

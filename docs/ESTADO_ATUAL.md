@@ -33,3 +33,6 @@ T03: extensão de diagnóstico interno em PR central #551, QA específica e sete
 
 ## T16 — recuperação experimental
 PR #11 integrado 1850ad3c4192ed65b90199e8287c2d5e56ee7c2e; MySQL 8.0.46, oito tabelas, 10 registros, comparação integral, digest, adulteração e rollback PASS. Ver PILOTO_RECUPERACAO.md. F01 ainda em andamento, T03 bloqueada por TCP e redirect HTTPS não reconhecido; login não confirmado. T05 pendente de isolamento, produção e recuperação integral.
+
+## T17 — ambiente MariaDB validado
+Proprietário autorizou desenvolvimento com MariaDB e mudança de banco posterior. PR #13 integrado a49680514db52b11b64c28844ed07d3f21c4a42f, run 46909703836 PASS em MariaDB 10.11.14; grafo e backup/restore T02/T16 aprovados sem alteração de código. F02 de desenvolvimento iniciada; T18 READY; T03/T05 diferidas para integração final. Sem deploy, banco persistente ou acervo real.

@@ -14,3 +14,6 @@
 
 - D-009 — Proprietário aprovou protocolo de execução autônoma contínua e agendamento de retomada horária em 02/12/2026; ver PROTOCOLO_EXECUCAO_AUTONOMA.md e issue #4. Protocolo mestre permanece revisão 001; aprovação ordinária dispensada, gates de publicação e segurança preservados.
 - D-010 — Decisão operacional do assistente: arquivos raiz de controle e referências aos registros canônicos existentes; tempo ativo comprovado e métrica por requisito integral validado. Sem porcentagem ou duração fictícias.
+
+- D-011 — ECC como auditoria complementar, PR #6, merge 9eba0ced4cbc7d541c95f19f7e1dd7ff1ac41158; um arquivo examinado, cadeia npm pendente; não substitui gates.
+- D-012 — Contrato lógico v1 portável, independente de banco, UUIDs e revisões sequenciais, classificações independentes e projeção pública conservadora por dependências em ponto fixo. Decisão técnica preliminar, PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46. Não é aprovação de schema de produção; preservar IDs EST-* em mapeamento futuro; auto-relações não suportadas no protótipo.

@@ -4,12 +4,16 @@ on:
     paths:
       - 'app/storage/**'
       - 'tests/storage/**'
+      - 'app/auth/**'
+      - 'tests/auth/**'
       - '.github/workflows/versioned-storage.yml'
   push:
     branches: [main]
     paths:
       - 'app/storage/**'
       - 'tests/storage/**'
+      - 'app/auth/**'
+      - 'tests/auth/**'
       - '.github/workflows/versioned-storage.yml'
   workflow_dispatch:
 permissions:
@@ -67,6 +71,9 @@ jobs:
           digest="$(sha256sum app/storage/migrations/001_initial.sql | cut -d ' ' -f1)"
           test "${#digest}" = 64
           db sinapses_storage_ci -e "INSERT INTO sde_schema_migrations VALUES (1,'$digest')"
+          db sinapses_storage_ci < app/storage/migrations/002_auth.sql
+          digest2="$(sha256sum app/storage/migrations/002_auth.sql | cut -d ' ' -f1)"
+          db sinapses_storage_ci -e "INSERT INTO sde_schema_migrations VALUES (2,'$digest2')"
           db sinapses_storage_ci < tests/storage/seed_public.sql
           db <<'SQL'
           CREATE USER 'sde_runtime_ci'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
@@ -79,8 +86,25 @@ jobs:
           GRANT INSERT(entity_id,revision_no,kind,type_code,payload,sha256) ON sinapses_storage_ci.sde_revisions TO 'sde_runtime_ci'@'127.0.0.1';
           GRANT INSERT ON sinapses_storage_ci.sde_dependencies TO 'sde_runtime_ci'@'localhost';
           GRANT INSERT ON sinapses_storage_ci.sde_dependencies TO 'sde_runtime_ci'@'127.0.0.1';
+          CREATE USER 'sde_bootstrap_ci'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'sde_bootstrap_ci'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'sde_auth_ci'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'sde_auth_ci'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT INSERT ON sinapses_storage_ci.sde_users TO 'sde_bootstrap_ci'@'localhost';
+          GRANT INSERT ON sinapses_storage_ci.sde_users TO 'sde_bootstrap_ci'@'127.0.0.1';
+          GRANT SELECT, UPDATE(password_hash,must_change,temporary_until,password_version,failed_attempts,locked_until) ON sinapses_storage_ci.sde_users TO 'sde_auth_ci'@'localhost';
+          GRANT SELECT, UPDATE(password_hash,must_change,temporary_until,password_version,failed_attempts,locked_until) ON sinapses_storage_ci.sde_users TO 'sde_auth_ci'@'127.0.0.1';
+          GRANT SELECT, INSERT, DELETE ON sinapses_storage_ci.sde_auth_sessions TO 'sde_auth_ci'@'localhost';
+          GRANT SELECT, INSERT, DELETE ON sinapses_storage_ci.sde_auth_sessions TO 'sde_auth_ci'@'127.0.0.1';
           SQL
       - name: Run integration suite using restricted application account
         env:
           SDE_STORAGE_TEST: '1'
         run: php tests/storage/integration.php
+      - name: Test first administrator login and password rotation
+        env:
+          SDE_AUTH_TEST: '1'
+        run: |
+          php -l app/auth/AdminAuth.php
+          php -l app/auth/bootstrap_admin.php
+          php tests/auth/integration.php

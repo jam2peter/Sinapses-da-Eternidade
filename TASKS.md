@@ -5,11 +5,11 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T00 | Governança inicial | — | VALIDATED | protocolo 001 e readback 13 arquivos, checkpoint 762aabd |
 | T01 | Inventário, matriz e infraestrutura Web | T00 | VALIDATED | docs/REQUISITOS.md, MATRIZ_TECNOLOGICA.md, INVENTARIO_JAMPETER_WEB.md; validação documental |
 | T02 | CI do piloto SQL isolado | T01 | VALIDATED | PR #9, merge 05ce334c9522f14b70351b7e6ff78b901cbe5da9; run 46838868698/job 143314029070, MYSQL_GRAPH_PILOT PASS; 3 BENCH, 111005 nós/555005 arestas; escopo experimental |
-| T03 | Diagnóstico host-side, versão e grants | T01 | BLOCKED | custódia 4/4 PASS; TCP_CONNECTION_FAILED; segundo HTTPS 46895973129 REDIRECT_PATH_UNRECOGNIZED; login não confirmado |
+| T03 | Diagnóstico host-side, versão e grants | T01 | BLOCKED | diferida por decisão do proprietário; só necessária à integração final; custódia preservada e SQL real não validado |
 | T04 | Ontologia e contrato de dados preliminar | T01 | VALIDATED | PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; 16 testes sintéticos PASS; não schema definitivo |
-| T05 | Arquitetura definitiva e esquema exclusivo | T02,T03,T04 | BLOCKED | isolamento, versão, backup/restore, credenciais próprias e migração testada |
+| T05 | Provisionamento e integração do banco definitivo | T03,T18,T16 | BLOCKED | diferida até implementação/homologação; isolamento, grants, recuperação real e migração |
 | T06 | Diretório Drive independente | T00 | VALIDATED | criação e readback autenticados, acesso privado confirmado; ID/URL omitidos do Git público |
-| T07 | CRUD informações/sinapses e revisão | T05 | PENDING | testes de permissões, concorrência e histórico |
+| T07 | CRUD informações/sinapses e revisão | T18 | PENDING | desenvolvimento MariaDB; testes de permissões, concorrência e histórico |
 | T08 | Arquivos, links, biblioteca e bibliografia | T07 | PENDING | R04/R05, licença, hash, citações/exportação |
 | T09 | Pesquisa, grafo 2D/3D e mobile | T07,T08 | PENDING | R08/R11/R13; filtros, caminhos, acessibilidade e carga |
 | T10 | IA, agentes e investigações | T07,T08,T09 | PENDING | R09/R10; rastreabilidade e revisão humana |
@@ -19,5 +19,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T14 | Integração inicial ECC | T00 | VALIDATED | Issue #5, PR #6, merge 9eba0ced4cbc7d541c95f19f7e1dd7ff1ac41158; CI e AgentShield PASS, 1 arquivo examinado |
 | T15 | Ampliar cobertura e integridade da auditoria ECC | T14 | READY | identificar arquivos reconhecidos, verificar tarball/dependências e cobertura; manter testes funcionais e segurança independentes |
 | T16 | Backup lógico e restauração do piloto | T02 | VALIDATED | PR #11, run 46899303531, 8 tabelas/10 registros, digest e rollback PASS; escopo experimental |
+| T17 | Homologação MariaDB e compatibilidade dos pilotos | T02,T16 | VALIDATED | PR #13, run 46909703836, MariaDB 10.11.14; grafo e recuperação PASS |
+| T18 | Persistência versionada portável de desenvolvimento | T04,T17 | READY | modelo SQL, migrações, histórico, concorrência, visibilidade e testes MariaDB/MySQL; independente de T05 |
 
 Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.

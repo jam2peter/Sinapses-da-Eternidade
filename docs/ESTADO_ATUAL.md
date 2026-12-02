@@ -24,3 +24,6 @@ PR Web #550 integrado (b6baf006f72ab776b5d561ffeb92242ceaece5c0); quatro CI PASS
 
 ## Ciclo T04 — contrato lógico verificável
 Implementação preliminar independente de persistência integrada em 60279a77fd2015fd18f3d82009c14090f1640c46 (PR #8), 16 testes sintéticos novos aprovados, CI e ECC PASS. T04 concluída no escopo preliminar; F01 segue em andamento, F02 definitiva pendente de T02/T03/T05. Primeira retomada agendada registrada como concluída, sem implementação ou checkpoint; T13 permanece em andamento. Sem alteração do host ou MySQL.
+
+## T02 — piloto MySQL validado
+PR #9 integrado 05ce334c9522f14b70351b7e6ff78b901cbe5da9; execução MySQL específica 46838868698/job 143314029070 success, MYSQL_GRAPH_PILOT PASS; três cenários e 111005 nós/555005 arestas acumulados, p95 máximo 0,588 ms. F01 ainda em andamento; T03 diagnóstico do host pendente, T05 bloqueada. Repositório público confirmado pelo GitHub, alteração não executada pelo assistente. Sem mudança em produção. Ver PILOTO_MYSQL.md.

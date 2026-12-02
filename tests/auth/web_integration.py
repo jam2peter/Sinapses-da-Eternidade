@@ -39,8 +39,11 @@ def request(method, page, values=None, cookies=None, port=8765, extra=None):
                 parsed=SimpleCookie()
                 parsed.load(val)
                 for key,m in parsed.items():
-                    if m.value: jar[key]=m.value
-                    else: jar.pop(key,None)
+                    # PHP expires an empty cookie using a nonempty 'deleted' value.
+                    if m['max-age'] == '0' or not m.value:
+                        jar.pop(key,None)
+                    else:
+                        jar[key]=m.value
         assert r.getheader("Cache-Control") == "no-store, max-age=0"
         assert "frame-ancestors 'none'" in r.getheader("Content-Security-Policy", "")
         assert temporary not in data and replacement not in data

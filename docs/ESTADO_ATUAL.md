@@ -1,0 +1,5 @@
+# Estado atual
+02/12/2026 — Fase 01 iniciada (#2), F00 em conferência final.
+Repo privado correto ID 1480227654; main; snapshot de código 51b447f41d850ed583f23671eda942e9ec6a13f3. Antigo ID indisponível. Protocolo mestre revisão 001 restaurado, commit e4fe9880399038830889babe7d80efc4697f623b, blob 7c518e29799f3bd9076a1f047a001bfd467a23cc; comparação exata realizada.
+Inventário inicial de 18 grupos de requisitos em REQUISITOS.md. Auditoria seletiva encontrou 34 portas no seed, catálogo, API PHP, histórico JSON, modelo de visualização e CI. Testes, dados vivos, host e integração não validados. Issues #1 (integração) e #2 (requisitos) abertas.
+Próxima atividade: validar CI e estado vivo em leitura autorizada, pesquisar opções e documentar matriz tecnológica. Nenhuma aplicação nova implantada.

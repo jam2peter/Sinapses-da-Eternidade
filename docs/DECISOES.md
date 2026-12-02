@@ -1,0 +1,5 @@
+# Decisões
+- D-001 — Projeto independente, protocolo mestre como fonte normativa, Torá como fundamento, Eternidade como núcleo: requisitos do proprietário. Não alterar o livro nem produção automaticamente.
+- D-002 — Identidade: novo repo privado jam2peter/Sinapses-da-Eternidade, ID 1480227654, branch main. ID anterior 1480209155 indisponível; não foi mera renomeação. Preservar snapshot 51b447f41d850ed583f23671eda942e9ec6a13f3 e restaurar protocolo original sem revisão substantiva.
+- D-003 — Autoridade editorial e produção continuam em JamPeter-Web-Infrastructure conforme docs/INTEGRATION.md e regras de estudos. Nenhuma migração, publicação ou aprovação editorial inferida.
+- D-004 — Priorização P0/P1/P2 e análise de lacunas em REQUISITOS.md são propostas operacionais do assistente. Stack, ontologia definitiva e transição permanecem pendentes de evidências.

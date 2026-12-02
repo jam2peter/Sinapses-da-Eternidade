@@ -23,3 +23,5 @@ Critérios finais: todos requisitos, testes de privacidade, integridade, concorr
 - Complemento V-A07: sete workflows do PR central #551 success, incluindo QA específica, ECC e regressões; sem merge ou instalação, diagnóstico real não validado.
 
 - V-A09: PR central #552 head fbc6aa9a9cf5e55a318c6f136ca37a038b51850f, self-test run 46848665028/job 143347376002 success (MYSQL_DIAGNOSTIC_SELF_TEST=PASS), diagnose skipped em PR. DNS local indisponível, sem autenticação nova ou armazenamento de Secrets. Não valida T03/T05.
+
+- V-A10: custódia dedicada concluída, PR central #597, merge a69110773c722aed932fcba0e8f02f49cff65c08; Quality Gate 46891789617 PASS, REQUIRED_FAILURES=0, QUALITY_REPORT_VERIFY=PASS. Preflight 46891971853 PASS; run 46892137234/job 143498775138, quatro HTTP 201, quatro metadados PASS. PR #598 retirou gatilho/job com token, QA/Quality Gate PASS, merge b8b2722b12c8194b361ec64f9abc5a98d67f5ddd, readback confirmado. Nenhuma alteração em Secrets legados. Novo diagnóstico real 46892249366/job 143499150322: SELF_TEST PASS, TCP_CONNECTION_FAILED, REMOTE_WRITES=NO, SECRETS_PRINTED=NO. Sem autenticação ou validação de host. T03 BLOCKED.

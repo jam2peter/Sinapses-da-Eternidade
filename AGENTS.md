@@ -6,3 +6,6 @@
 - Seguir studies/estudos/AGENTS.md e PUBLICATION_STANDARD.md.
 - Não expor credenciais nem depender de hosts locais ou Docker. Não declarar deploy válido sem evidência de release e leitura HTTPS.
 - O repositório central ainda controla a produção; não criar deploy concorrente.
+
+## Governança do projeto independente
+Antes de qualquer atividade substantiva, leia integralmente `INSTRUCOES_DO_PROJETO_SINAPSES.md` e `docs/PROTOCOLO_MESTRE.md` na branch oficial; confirme identidade, revisão e commit, consulte estado, roadmap, requisitos, continuidade e issues relevantes. Preserve as regras editoriais e de produção acima. Não considere uma hipótese validada por inferência. Não declare testes ou publicação sem evidências.

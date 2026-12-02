@@ -3,3 +3,5 @@ V-001 (02/12/2026): get_repo confirmou nome correto, ID 1480227654, private, mai
 V-002: protocolo mestre restaurado no commit e4fe9880399038830889babe7d80efc4697f623b. Readback exato do texto original, 24 seções, blob 7c518e29799f3bd9076a1f047a001bfd467a23cc.
 V-003: inspeção estática seletiva dos arquivos listados em REQUISITOS.md; 34 chaves do seed e arrays do catálogo verificados por parsing JSON. Workflow e testes encontrados, não executados. Não equivale a CI PASS nem homologação.
 V-004: testes de aplicação, autorização, privacidade, carga, backup, restauração, integração, deploy e HTTPS pendentes. Nenhuma migração ou deploy realizado.
+
+V-005: readback dos 13 arquivos de governança e integração no commit 762aabdeb9f89a5931f4e047e3d50f33fc3ef016 confirmado; todos não vazios e protocolo com blob original. README e AGENTS preservaram o conteúdo existente com seção adicional. F00 documental validada; testes de aplicação não executados.

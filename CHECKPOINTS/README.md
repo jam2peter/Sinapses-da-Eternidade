@@ -1,0 +1,4 @@
+# Checkpoints de continuidade
+Um registro novo, imutável por ciclo concluído, preferencialmente YYYY-MM-DDTHH-MM-SS-BRT-<tarefa>.md. Registrar também a cada 60 minutos de execução ativa mensurável, quando suportado; o agendamento horário verifica e retoma sem confundir espera com atividade. Nunca inventar duração ou progresso.
+Campos obrigatórios: data/hora e fuso; identificador do ciclo e HEAD inicial; tempo ativo acumulado medido (ou desconhecido); progresso estimado R01–R18 com método; tarefas concluídas/em execução/pendentes; conceitos; decisões; problemas e soluções; arquivos e SHA; testes e evidências; próximos passos; responsável e estado final. Se interrupção, registrar último resultado confirmado e não repetir trabalho já validado.
+Ao retomar, leia STATE.md, TASKS.md, PLAN.md, protocolo mestre e complementar, último checkpoint e issues/PR/runs pertinentes; confirme identidade e HEAD. Preserve histórico e evite concorrência.

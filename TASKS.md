@@ -8,7 +8,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T03 | Diagnóstico host-side, versão e grants | T01 | BLOCKED | PR Web #551 draft, QA específica PASS; falta instalação legítima e diagnóstico real; não inferir grants efetivos |
 | T04 | Ontologia e contrato de dados preliminar | T01 | VALIDATED | PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; 16 testes sintéticos PASS; não schema definitivo |
 | T05 | Arquitetura definitiva e esquema exclusivo | T02,T03,T04 | BLOCKED | isolamento, versão, backup/restore, credenciais próprias e migração testada |
-| T06 | Diretório Drive independente | T00 | READY | busca por pasta existente, criar apenas se ausente; acesso privado e readback |
+| T06 | Diretório Drive independente | T00 | VALIDATED | criação e readback autenticados, acesso privado confirmado; ID/URL omitidos do Git público |
 | T07 | CRUD informações/sinapses e revisão | T05 | PENDING | testes de permissões, concorrência e histórico |
 | T08 | Arquivos, links, biblioteca e bibliografia | T07 | PENDING | R04/R05, licença, hash, citações/exportação |
 | T09 | Pesquisa, grafo 2D/3D e mobile | T07,T08 | PENDING | R08/R11/R13; filtros, caminhos, acessibilidade e carga |

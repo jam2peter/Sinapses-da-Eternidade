@@ -6,7 +6,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T01 | Inventário, matriz e infraestrutura Web | T00 | VALIDATED | docs/REQUISITOS.md, MATRIZ_TECNOLOGICA.md, INVENTARIO_JAMPETER_WEB.md; validação documental |
 | T02 | CI do piloto SQL isolado | T01 | IN_PROGRESS | PR #3, head fd54f3b1bc70b439eba7c01ab2e147d9667651a1; contagens acumuladas e eventos CI revisados; resultado ainda não recuperado |
 | T03 | Diagnóstico host-side, versão e grants | T01 | READY | Web #549; externo TCP_CONNECTION_FAILED, não repetir; operação específica autorizada com saída sanitizada |
-| T04 | Ontologia e contrato de dados preliminar | T01 | READY | R02/R03/R06/R07/R10; tipos, cardinalidades, revisões, ACL, fontes, validação sintética |
+| T04 | Ontologia e contrato de dados preliminar | T01 | VALIDATED | PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; 16 testes sintéticos PASS; não schema definitivo |
 | T05 | Arquitetura definitiva e esquema exclusivo | T02,T03,T04 | BLOCKED | isolamento, versão, backup/restore, credenciais próprias e migração testada |
 | T06 | Diretório Drive independente | T00 | READY | busca por pasta existente, criar apenas se ausente; acesso privado e readback |
 | T07 | CRUD informações/sinapses e revisão | T05 | PENDING | testes de permissões, concorrência e histórico |
@@ -15,7 +15,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T10 | IA, agentes e investigações | T07,T08,T09 | PENDING | R09/R10; rastreabilidade e revisão humana |
 | T11 | Editorial, amostra importada e exportação | T07–T10 | PENDING | R12/R16; preservar originais e aprovações |
 | T12 | Homologação, auditoria, publicação aprovada | T05–T11 | PENDING | R01–R18 e seções 20/23, segurança, backup, release/HTTPS |
-| T13 | Rotina autônoma e checkpoints | T00 | IN_PROGRESS | issue #4; 15 arquivos conferidos e agendamento ativo, primeira execução agendada pendente de evidência |
+| T13 | Rotina autônoma e checkpoints | T00 | IN_PROGRESS | agendamento ativo; primeira execução completed, somente leitura; falta comprovar retomada produtiva e checkpoint automático |
 | T14 | Integração inicial ECC | T00 | VALIDATED | Issue #5, PR #6, merge 9eba0ced4cbc7d541c95f19f7e1dd7ff1ac41158; CI e AgentShield PASS, 1 arquivo examinado |
 | T15 | Ampliar cobertura e integridade da auditoria ECC | T14 | READY | identificar arquivos reconhecidos, verificar tarball/dependências e cobertura; manter testes funcionais e segurança independentes |
 

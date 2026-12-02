@@ -1,0 +1,11 @@
+# Inventário de entregas
+| ID | Entrega | Local | Estado |
+|---|---|---|---|
+| E00 | Protocolo e governança | docs/PROTOCOLO_MESTRE.md, AGENTS.md, docs/CONTINUIDADE.md | Validada documentalmente |
+| E01 | Inventário de requisitos e matriz | docs/REQUISITOS.md, docs/MATRIZ_TECNOLOGICA.md | Validada documentalmente |
+| E02 | Inventário da infraestrutura | docs/INVENTARIO_JAMPETER_WEB.md, docs/INFRAESTRUTURA.md | Validada documentalmente |
+| E03 | Piloto MySQL | [PR #3](https://github.com/jam2peter/Sinapses-da-Eternidade/pull/3) | Código existente, teste específico pendente |
+| E04 | Diagnóstico externo | [Web #550](https://github.com/jam2peter/JamPeter-Web-Infrastructure/pull/550) | CI PASS, runtime TCP falhou |
+| E05 | Governança autônoma | arquivos raiz e CHECKPOINTS/ | Em validação |
+| E06 | Modelo definitivo e aplicação | fases F02–F11 | Pendentes |
+Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada entrega. Nenhuma implantação da nova aplicação ocorreu.

@@ -36,3 +36,5 @@ T16 VALIDATED no escopo experimental: PR #11 integrado 1850ad3c4192ed65b90199e82
 
 T03: segundo teste HTTPS administrativo 46895973129/job 143512330599, PMA_SECRET_BINDING=PASS, PMA_LOGIN_FORM=PASS, PMA_AUTH=REDIRECT_PATH_UNRECOGNIZED, SQL_EXECUTED=NO, SECRETS_PRINTED=NO. Login não confirmado, não repetir tentativa idêntica. Custódia preservada; T03/T05 BLOCKED.
 Aceite integral permanece 1/18 (5,6%).
+
+Teste host-side por SSH 46908425783/job 143556900687, 02/12/2026 11:56 BRT: HOSTED_SSH_PIN=PASS, HOSTED_SSH_AUTH=PASS, HOSTED_SSH_PREFLIGHT=FAIL_PHP_EXEC, SQL_EXECUTED=NO, REMOTE_FILE_WRITES=NO, SECRETS_PRINTED=NO. Identidade e autenticação SSH confirmadas, execução PHP/PDO não confirmada; não distinguir restrição shell, PHP indisponível ou resposta inesperada. Sem combinar ambientes de Secrets. T03/T05 continuam BLOCKED. Próxima ação: verificar habilitação de SSH no painel da hospedagem e canal legítimo de execução PHP; não repetir autenticação sem mudança material.

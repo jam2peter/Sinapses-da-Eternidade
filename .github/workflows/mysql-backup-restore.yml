@@ -1,0 +1,50 @@
+name: Sinapses backup restore pilot
+on:
+  pull_request:
+    paths:
+      - 'experiments/mysql-graph/**'
+      - '.github/workflows/mysql-backup-restore.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/mysql-graph/**'
+      - '.github/workflows/mysql-backup-restore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup-restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify ephemeral runner and initialize synthetic schemas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          if ! php -m | grep -qi '^pdo_mysql$'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y php-mysql
+          fi
+          php -l experiments/mysql-graph/backup_restore.php
+          sudo systemctl start mysql.service
+          export MYSQL_PWD=root
+          mysql --protocol=socket -uroot --batch --skip-column-names -e 'SELECT VERSION()' | grep '^8\.0\.'
+          mysql --protocol=socket -uroot <<'SQL'
+          CREATE DATABASE sinapses_backup_source CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+          CREATE DATABASE sinapses_backup_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+          CREATE USER 'backup_pilot'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'backup_pilot'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT ALL PRIVILEGES ON sinapses_backup_source.* TO 'backup_pilot'@'localhost';
+          GRANT ALL PRIVILEGES ON sinapses_backup_restore.* TO 'backup_pilot'@'localhost';
+          GRANT ALL PRIVILEGES ON sinapses_backup_source.* TO 'backup_pilot'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON sinapses_backup_restore.* TO 'backup_pilot'@'127.0.0.1';
+          SQL
+          unset MYSQL_PWD
+      - name: Verify backup and restore using only synthetic local data
+        env:
+          SDE_DISPOSABLE_BACKUP_TEST: '1'
+        run: php experiments/mysql-graph/backup_restore.php

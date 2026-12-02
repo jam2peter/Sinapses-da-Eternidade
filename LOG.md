@@ -16,3 +16,5 @@ Registre cada ciclo com horário, tarefa, ação, resultado, SHA/evidências, im
 - 02/12/2026: T03 extensão host-side preparada e QA específica aprovada, PR central #551 com 7 workflows success. Bloqueio de instalação legítima permanece. T06 executada independentemente: pasta própria criada no Drive, readback e acesso privado confirmados. Sem arquivos importados, segredos ou alterações em produção.
 
 - 02/12/2026 11:09 BRT: T16 PASS em runner MySQL 8.0.46, run 46899303531, PR #11 integrado 1850ad3c4192ed65b90199e8287c2d5e56ee7c2e; 8 tabelas, 10 registros, 1397 bytes, 8 verificações PASS, CI/ECC success. T03 segundo HTTPS inconclusivo, sem SQL. Próxima frente T15/persistência versionada. Tempo ativo não medido.
+
+- 02/12/2026 12:03 BRT: T17 MariaDB 10.11.14 PASS, run 46909703836/job 143561449917; SELECT 1, 111005 nós/555005 arestas, três BENCH, oito tabelas restauradas; CI/ECC success, PR #13 integrado a49680514db52b11b64c28844ed07d3f21c4a42f. D-014: desenvolvimento MariaDB, integração definitiva diferida; T18 READY. Automação horária atualizada, execução produtiva ainda não comprovada. Tempo ativo não medido.

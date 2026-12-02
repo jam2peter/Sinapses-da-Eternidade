@@ -9,7 +9,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T04 | Ontologia e contrato de dados preliminar | T01 | VALIDATED | PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; 16 testes sintéticos PASS; não schema definitivo |
 | T05 | Provisionamento e integração do banco definitivo | T03,T18,T16 | BLOCKED | diferida até implementação/homologação; isolamento, grants, recuperação real e migração |
 | T06 | Diretório Drive independente | T00 | VALIDATED | criação e readback autenticados, acesso privado confirmado; ID/URL omitidos do Git público |
-| T07 | CRUD informações/sinapses e revisão | T18 | Persistência versionada portável de desenvolvimento | T04,T17 | VALIDATED | PR #15, run 46911774582, 23 PASS em cada engine, escopo de desenvolvimento |
+| T07 | CRUD informações/sinapses e revisão | T18,T19,T07a | PENDING | T07b CRUD, permissões, histórico e auditoria |
 | T08 | Arquivos, links, biblioteca e bibliografia | T07 | PENDING | R04/R05, licença, hash, citações/exportação |
 | T09 | Pesquisa, grafo 2D/3D e mobile | T07,T08 | PENDING | R08/R11/R13; filtros, caminhos, acessibilidade e carga |
 | T10 | IA, agentes e investigações | T07,T08,T09 | PENDING | R09/R10; rastreabilidade e revisão humana |
@@ -20,7 +20,8 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T15 | Ampliar cobertura e integridade da auditoria ECC | T14 | READY | identificar arquivos reconhecidos, verificar tarball/dependências e cobertura; manter testes funcionais e segurança independentes |
 | T16 | Backup lógico e restauração do piloto | T02 | VALIDATED | PR #11, run 46899303531, 8 tabelas/10 registros, digest e rollback PASS; escopo experimental |
 | T17 | Homologação MariaDB e compatibilidade dos pilotos | T02,T16 | VALIDATED | PR #13, run 46909703836, MariaDB 10.11.14; grafo e recuperação PASS |
-| T18 | Persistência versionada portável de desenvolvimento | T04,T17 | READY | modelo SQL, migrações, histórico, concorrência, visibilidade e testes MariaDB/MySQL; independente de T05 |
-| T19 | Admin inicial e troca obrigatória de senha | T18 | IN_PROGRESS | PR #17, MySQL PASS; MariaDB em execução; sem HTTP ou conta durável |
+| T18 | Persistência versionada portável de desenvolvimento | T04,T17 | VALIDATED | PR #15, run 46911774582, 23 PASS por engine |
+| T19 | Admin inicial e troca obrigatória de senha | T18 | VALIDATED | PR #17 integrado, run 46917219937 PASS em MariaDB/MySQL |
+| T07a | Interface web de primeiro acesso | T19 | IN_PROGRESS | PR #19, run 46920664077; validar antes de integrar |
 
 Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.

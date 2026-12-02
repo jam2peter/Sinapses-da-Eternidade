@@ -18,3 +18,6 @@ PR #3 em rascunho: esquema experimental de oito tabelas e testes MySQL 8 descart
 
 ## Ciclo F01 — importação da infraestrutura Web
 Inventário sanitizado importado e conferido em 4d613a7b9997acd0d5a92857f215f02f850a48a1; fontes fixadas ao commit Web 0152bf20c9a449ab3ca0257222997466b7132794. Site Control e executor confirmados por health e deploy.status (run 46815885924, executor_installed=true). Autorização do proprietário para prosseguir e importar registrada. PR #3 continua em rascunho; somente CI existente confirmada. Versão/grants/isolamento do MySQL do Sinapses e teste específico do piloto ainda pendentes. Nenhum banco provisionado, código publicado ou dado migrado.
+
+## Ciclo F01 — diagnóstico autenticado
+PR Web #550 integrado (b6baf006f72ab776b5d561ffeb92242ceaece5c0); quatro CI PASS. Comando em Web #549 executado, run 46822844014: TCP_CONNECTION_FAILED, sem escrita ou exposição. Parâmetros protegidos presentes no gate, validade não verificada. MySQL acessível pelo Site Control, mas conexão direta do runner não confirmada. Versão, privilégios e isolamento ainda pendentes; schema não criado. Próximo caminho: diagnóstico fixo host-side por canal oficial, sem contornar controles. F01 em andamento; PR #3 piloto ainda sem run específico recuperado.

@@ -80,7 +80,7 @@ final class VersionedStore {
     private function insertRevision(string $id,string $kind,int $number,array $payload): int {
         [$p,$deps]=$this->normalize($kind,$payload,$number);
         $json=self::encode($p);
-        $this->query('INSERT INTO sde_revisions(entity_id,revision_no,kind,type_code,visibility,approval,payload,sha256) VALUES(?,?,?,?,?,?,?,?)',[$id,$number,$kind,$p['type_id'],'private','draft',$json,hash('sha256',$json)]);
+        $this->query('INSERT INTO sde_revisions(entity_id,revision_no,kind,type_code,payload,sha256) VALUES(?,?,?,?,?,?)',[$id,$number,$kind,$p['type_id'],$json,hash('sha256',$json)]);
         foreach($deps as [$role,$target,$targetKind]){
             $dep=$this->query('SELECT head_revision FROM sde_entities WHERE id=? AND kind=?',[$target,$targetKind])->fetchColumn();
             self::need($dep!==false&&(int)$dep>0,'MISSING_OR_WRONG_KIND_DEPENDENCY');

@@ -5,3 +5,5 @@
 - D-004 — Priorização P0/P1/P2 e análise de lacunas em REQUISITOS.md são propostas operacionais do assistente. Stack, ontologia definitiva e transição permanecem pendentes de evidências.
 
 - D-005 — Candidato preferencial para piloto: SQL transacional MySQL/MariaDB + PHP/PDO; grafo lógico com IDs próprios; 3D e IA desacopladas. Fundamentação em MATRIZ_TECNOLOGICA.md. Proposta reversível do assistente, condicionada ao host, segurança e teste de carga; não é aprovação de stack nem autorização de produção.
+
+- D-006 — Piloto experimental SQL em branch separada e PR em rascunho, MySQL 8 efêmero no runner hospedado, sem acesso à produção. Escolha operacional reversível do assistente para testar grafo e proveniência; não aprova stack definitiva. Proposta de operação de diagnóstico estreito no Site Control ainda não implementada nem publicada.

@@ -5,6 +5,7 @@ on:
       - 'app/storage/**'
       - 'tests/storage/**'
       - 'app/auth/**'
+      - 'app/public/**'
       - 'tests/auth/**'
       - '.github/workflows/versioned-storage.yml'
   push:
@@ -13,6 +14,7 @@ on:
       - 'app/storage/**'
       - 'tests/storage/**'
       - 'app/auth/**'
+      - 'app/public/**'
       - 'tests/auth/**'
       - '.github/workflows/versioned-storage.yml'
   workflow_dispatch:
@@ -72,6 +74,8 @@ jobs:
           test "${#digest}" = 64
           db sinapses_storage_ci -e "INSERT INTO sde_schema_migrations VALUES (1,'$digest')"
           db sinapses_storage_ci < app/storage/migrations/002_auth.sql
+          db -e 'CREATE DATABASE sinapses_web_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
+          db sinapses_web_ci < app/storage/migrations/002_auth.sql
           digest2="$(sha256sum app/storage/migrations/002_auth.sql | cut -d ' ' -f1)"
           db sinapses_storage_ci -e "INSERT INTO sde_schema_migrations VALUES (2,'$digest2')"
           db sinapses_storage_ci < tests/storage/seed_public.sql
@@ -104,6 +108,12 @@ jobs:
           GRANT SELECT, UPDATE(password_hash,must_change,temporary_until,password_version,failed_attempts,locked_until) ON sinapses_storage_ci.sde_users TO 'sde_auth_ci'@'127.0.0.1';
           GRANT SELECT, INSERT, DELETE ON sinapses_storage_ci.sde_auth_sessions TO 'sde_auth_ci'@'localhost';
           GRANT SELECT, INSERT, DELETE ON sinapses_storage_ci.sde_auth_sessions TO 'sde_auth_ci'@'127.0.0.1';
+          GRANT INSERT ON sinapses_web_ci.sde_users TO 'sde_bootstrap_ci'@'localhost';
+          GRANT SELECT, UPDATE(password_hash,must_change,temporary_until,password_version,failed_attempts,locked_until) ON sinapses_web_ci.sde_users TO 'sde_auth_ci'@'localhost';
+          GRANT SELECT, INSERT, DELETE ON sinapses_web_ci.sde_auth_sessions TO 'sde_auth_ci'@'localhost';
+          GRANT INSERT ON sinapses_web_ci.sde_users TO 'sde_bootstrap_ci'@'127.0.0.1';
+          GRANT SELECT, UPDATE(password_hash,must_change,temporary_until,password_version,failed_attempts,locked_until) ON sinapses_web_ci.sde_users TO 'sde_auth_ci'@'127.0.0.1';
+          GRANT SELECT, INSERT, DELETE ON sinapses_web_ci.sde_auth_sessions TO 'sde_auth_ci'@'127.0.0.1';
           SQL
       - name: Run integration suite using restricted application account
         env:
@@ -116,3 +126,9 @@ jobs:
           php -l app/auth/AdminAuth.php
           php -l app/auth/bootstrap_admin.php
           php tests/auth/integration.php
+      - name: Verify protected web interface on disposable loopback
+        env:
+          SDE_HTTP_TEST: '1'
+        run: |
+          php -l app/public/index.php
+          python3 tests/auth/web_integration.py

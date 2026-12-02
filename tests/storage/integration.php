@@ -63,6 +63,7 @@ try{
     check(sqlFails(fn()=>$db->exec("UPDATE sde_revisions SET payload='{}' WHERE entity_id='".id(1)."'"),['42000','HY000']),'RUNTIME_REVISION_UPDATE_DENIED');
     check(sqlFails(fn()=>$db->exec("DELETE FROM sde_revisions WHERE entity_id='".id(1)."'"),['42000','HY000']),'RUNTIME_REVISION_DELETE_DENIED');
     check(sqlFails(fn()=>$db->exec("DELETE FROM sde_entities WHERE id='".id(1)."'"),['42000','HY000']),'RUNTIME_ENTITY_DELETE_DENIED');
+    check(sqlFails(fn()=>$db->exec("INSERT INTO sde_revisions(entity_id,revision_no,kind,type_code,visibility,approval,payload,sha256) VALUES('".id(1)."',4,'node','concept','public','approved','{}',SHA2('{}',256))"),['42000','HY000']),'RUNTIME_APPROVAL_COLUMNS_DENIED');
     check($a->publicIds()===[$fixturePublic],'PRIVATE_ENTITIES_NOT_PROJECTED');
     check($a->append($fixturePublic,1,draft('concept','Nova revisão privada'))===2&&$a->publicIds()===[],'CURRENT_PRIVATE_REVISION_WITHDRAWS_ID');
     check(count($a->history($fixturePublic))===2&&$a->history($fixturePublic)[0]['approval']==='approved','OLD_APPROVAL_HISTORY_PRESERVED');

@@ -22,3 +22,5 @@ Frentes atuais independentes: diagnóstico host-side e CI do piloto; ontologia/c
 Atualização 02/12/2026: T04 entregue no escopo preliminar, PR #8; F02 definitiva permanece pendente dos resultados de T02/T03 e provisionamento T05. Próximas frentes: recuperar evidência específica do piloto MySQL, diagnóstico host-side, diretório Drive independente (T06) e ampliação ECC (T15). A primeira retomada agendada foi registrada, mas não produziu entrega; corrigir efetividade do ciclo T13 sem criar automações duplicadas.
 
 Atualização: T02 validada no escopo experimental; T03 código e QA aprovados, instalação legítima pendente; T06 diretório Drive validado. Priorizar T15 e desenho/testes reversíveis de persistência e recuperação enquanto T03 estiver bloqueada; T05 real depende de host, isolamento e backup/restore.
+
+T16 validada: backup e restauração experimental no MySQL descartável (PR #11). F02 definitiva e T05 continuam bloqueadas. Próxima entrega independente: T15 ou persistência versionada do contrato T04 em runner hospedado, sem produção.

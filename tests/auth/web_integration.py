@@ -119,7 +119,7 @@ try:
     check(request("POST",record,edit)[0]==303,"NODE_EDIT_APPEND")
     check(request("POST",record,edit)[0]==409,"STALE_EDIT_DENIED")
     r=request("GET",record)
-    check(r[0]==200 and "Título revisado" in r[2] and "private · draft" in r[2] and "Revisão 2 / 2" in r[2],"NO_APPROVAL_ESCALATION")
+    check(r[0]==200 and "Título revisado" in r[2] and "private · draft" in r[2] and "Revisão 2 / 2" in r[2] and "Alterado por admin" in r[2] and "forged" not in r[2],"NO_APPROVAL_ESCALATION")
     r=request("GET",record+"&revision=1")
     check(r[0]==200 and "&lt;script&gt;fixture&lt;/script&gt;" in r[2],"HISTORICAL_REVISION_PRESERVED")
     check(request("POST",record,{"csrf":csrf(),"action":"restore","expected":"2","old":"1"})[0]==303,"RESTORE_AS_NEW_REVISION")

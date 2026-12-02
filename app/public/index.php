@@ -113,7 +113,13 @@ try{
         $new=postValue('replacement');
         if($new!==postValue('confirm'))throw new AuthError('MISMATCH');
         $auth->changePassword($token,postValue('current'),$new);
-    }catch(AuthError $e){rotateView($csrf,true);}
+    }catch(AuthError $e){
+        // A wrong current password invalidates this session rather than allowing repeated guesses.
+        if($e->getMessage()==='AUTH_REQUIRED'){
+            $auth->logout($token);clearSession();csrfNew();redirect('login');
+        }
+        rotateView($csrf,true);
+    }
     clearSession();csrfNew();redirect('login');
 }catch(AuthError $e){render('Solicitação recusada','<p>Não foi possível completar a solicitação.</p>',403);}
 catch(Throwable $e){render('Serviço indisponível','<p>O ambiente administrativo não está disponível.</p>',503);}

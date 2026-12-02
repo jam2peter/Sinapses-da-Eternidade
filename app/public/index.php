@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__.'/../auth/AdminAuth.php';
+require __DIR__.'/../admin/knowledge.php';
 use Sinapses\AdminAuth;
 use Sinapses\AuthError;
 
@@ -74,10 +75,10 @@ try{
     $method=$_SERVER['REQUEST_METHOD']??'';
     if(!in_array($method,['GET','POST'],true)){header('Allow: GET, POST');render('Método não permitido','<p>Solicitação inválida.</p>',405);}
     $page=$_GET['page']??'panel';
-    if(!is_string($page)||!in_array($page,['login','change','panel','logout'],true))render('Página não encontrada','<p>Solicitação inválida.</p>',404);
+    if(!is_string($page)||!in_array($page,['login','change','panel','logout','knowledge'],true))render('Página não encontrada','<p>Solicitação inválida.</p>',404);
     if($method==='POST'){
-        if(!in_array($page,['login','change','logout'],true))render('Método não permitido','<p>Solicitação inválida.</p>',405);
-        if((int)($_SERVER['CONTENT_LENGTH']??0)>8192)render('Solicitação muito grande','<p>Limite de entrada excedido.</p>',413);
+        if(!in_array($page,['login','change','logout','knowledge'],true))render('Método não permitido','<p>Solicitação inválida.</p>',405);
+        if((int)($_SERVER['CONTENT_LENGTH']??0)>($page==='knowledge'?65536:8192))render('Solicitação muito grande','<p>Limite de entrada excedido.</p>',413);
         if(!str_starts_with(strtolower($_SERVER['CONTENT_TYPE']??''),'application/x-www-form-urlencoded'))render('Formato não permitido','<p>Solicitação inválida.</p>',415);
         $csrf=$_COOKIE[CSRF_COOKIE]??null;$given=$_POST['csrf']??null;
         if(!validToken($csrf)||!validToken($given)||!hash_equals($csrf,$given))render('Solicitação recusada','<p>Atualize a página e tente novamente.</p>',403);
@@ -90,11 +91,15 @@ try{
     if(!validToken($token))$token='';
     $auth=auth();
     $state=gate($auth,$token);
+    if($page==='knowledge'){
+        if($state!=='panel')redirect($state);
+        knowledgePage($method,$csrf,$auth->requireAdmin($token));
+    }
     if($method==='GET'){
         if($page==='login'&&$state==='login')loginView($csrf);
         if($page==='change'&&$state==='change')rotateView($csrf);
         if($page!=='panel'||$state!=='panel')redirect($state);
-        render('Painel administrativo','<p class="success" role="status">Acesso administrativo confirmado.</p><p>Você está conectado como <strong>admin</strong>. Os módulos de conhecimento serão integrados a este ambiente.</p><form method="post" action="./?page=logout">'.csrfField($csrf).'<button>Sair</button></form>');
+        render('Painel administrativo','<p class="success" role="status">Acesso administrativo confirmado.</p><p>Você está conectado como <strong>admin</strong>. Selecione um módulo para administrar o conhecimento.</p><nav><a href="./?page=knowledge&amp;kind=node">Informações</a> · <a href="./?page=knowledge&amp;kind=edge">Sinapses</a></nav><form method="post" action="./?page=logout">'.csrfField($csrf).'<button>Sair</button></form>');
     }
     if($page==='login'){
         if($state!=='login')redirect($state);

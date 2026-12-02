@@ -25,3 +25,32 @@ jobs:
         run: python3 scripts/check_snapshot.py
       - name: Test synapses lifecycle
         run: python3 -m unittest discover -s tests/estudos -p 'test_*.py' -v
+  mysql-graph:
+    if: github.head_ref == 'pilot/f01-mysql-graph'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: synthetic-root-ci-only
+          MYSQL_DATABASE: sinapses_pilot
+          MYSQL_USER: pilot
+          MYSQL_PASSWORD: synthetic-ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify PHP PDO MySQL availability
+        run: php -r 'exit(extension_loaded("pdo_mysql") ? 0 : 1);'
+      - name: Lint and run disposable pilot
+        run: |
+          php -l experiments/mysql-graph/pilot.php
+          php experiments/mysql-graph/pilot.php

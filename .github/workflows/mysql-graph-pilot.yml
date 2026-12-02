@@ -1,0 +1,42 @@
+name: Sinapses MySQL graph pilot
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'experiments/mysql-graph/**'
+      - '.github/workflows/mysql-graph-pilot.yml'
+permissions:
+  contents: read
+concurrency:
+  group: mysql-graph-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mysql-graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: synthetic-root-ci-only
+          MYSQL_DATABASE: sinapses_pilot
+          MYSQL_USER: pilot
+          MYSQL_PASSWORD: synthetic-ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify PHP PDO MySQL availability
+        run: php -r 'exit(extension_loaded("pdo_mysql") ? 0 : 1);'
+      - name: Lint and run disposable pilot
+        run: |
+          php -l experiments/mysql-graph/pilot.php
+          php experiments/mysql-graph/pilot.php

@@ -16,5 +16,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T11 | Editorial, amostra importada e exportação | T07–T10 | PENDING | R12/R16; preservar originais e aprovações |
 | T12 | Homologação, auditoria, publicação aprovada | T05–T11 | PENDING | R01–R18 e seções 20/23, segurança, backup, release/HTTPS |
 | T13 | Rotina autônoma e checkpoints | T00 | IN_PROGRESS | issue #4; 15 arquivos conferidos e agendamento ativo, primeira execução agendada pendente de evidência |
+| T14 | Integração inicial ECC | T00 | VALIDATED | Issue #5, PR #6, merge 9eba0ced4cbc7d541c95f19f7e1dd7ff1ac41158; CI e AgentShield PASS, 1 arquivo examinado |
+| T15 | Ampliar cobertura e integridade da auditoria ECC | T14 | READY | identificar arquivos reconhecidos, verificar tarball/dependências e cobertura; manter testes funcionais e segurança independentes |
 
 Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.

@@ -1,11 +1,16 @@
 name: Sinapses MySQL graph pilot
 on:
+  workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'experiments/mysql-graph/**'
       - '.github/workflows/mysql-graph-pilot.yml'
 permissions:
   contents: read
+concurrency:
+  group: mysql-graph-pilot-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   mysql-graph:
     runs-on: ubuntu-latest

@@ -78,8 +78,16 @@ jobs:
           db <<'SQL'
           CREATE USER 'sde_runtime_ci'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
           CREATE USER 'sde_runtime_ci'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
-          GRANT SELECT ON sinapses_storage_ci.* TO 'sde_runtime_ci'@'localhost';
-          GRANT SELECT ON sinapses_storage_ci.* TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_storage_ci.sde_schema_migrations TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_storage_ci.sde_types TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_storage_ci.sde_entities TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_storage_ci.sde_revisions TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_storage_ci.sde_dependencies TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_storage_ci.sde_schema_migrations TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_storage_ci.sde_types TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_storage_ci.sde_entities TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_storage_ci.sde_revisions TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT SELECT ON sinapses_storage_ci.sde_dependencies TO 'sde_runtime_ci'@'127.0.0.1';
           GRANT INSERT, UPDATE(head_revision) ON sinapses_storage_ci.sde_entities TO 'sde_runtime_ci'@'localhost';
           GRANT INSERT, UPDATE(head_revision) ON sinapses_storage_ci.sde_entities TO 'sde_runtime_ci'@'127.0.0.1';
           GRANT INSERT(entity_id,revision_no,kind,type_code,payload,sha256) ON sinapses_storage_ci.sde_revisions TO 'sde_runtime_ci'@'localhost';

@@ -14,4 +14,5 @@
 | E10 | Diretório independente Google Drive | Pasta Sinapses da Eternidade na raiz do Drive do proprietário | VALIDATED: criação, readback, acesso privado; URL não publicada |
 | E11 | Backup e restauração experimental | docs/PILOTO_RECUPERACAO.md, experiments/mysql-graph/backup_restore.php, PR #11 | VALIDATED: oito tabelas, digest, rollback e restauração exata; sem produção |
 | E12 | Homologação MariaDB | docs/HOMOLOGACAO_MARIADB.md, .github/workflows/mariadb-homologation.yml, PR #13 | VALIDATED: grafo, recuperação, autenticação local; sem persistência durável ou produção |
+| E13 | Editor protegido inicial | docs/EDITOR_CONHECIMENTO.md, app/admin/knowledge.php, PR #21 | VALIDATED no escopo inicial; matriz 46925792430 PASS; sem produção |
 Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada entrega. Nenhuma implantação da nova aplicação ocorreu.

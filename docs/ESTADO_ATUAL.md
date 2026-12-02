@@ -27,3 +27,6 @@ Implementação preliminar independente de persistência integrada em 60279a77fd
 
 ## T02 — piloto MySQL validado
 PR #9 integrado 05ce334c9522f14b70351b7e6ff78b901cbe5da9; execução MySQL específica 46838868698/job 143314029070 success, MYSQL_GRAPH_PILOT PASS; três cenários e 111005 nós/555005 arestas acumulados, p95 máximo 0,588 ms. F01 ainda em andamento; T03 diagnóstico do host pendente, T05 bloqueada. Repositório público confirmado pelo GitHub, alteração não executada pelo assistente. Sem mudança em produção. Ver PILOTO_MYSQL.md.
+
+## T03 e T06
+T03: extensão de diagnóstico interno em PR central #551, QA específica e sete workflows PASS; fonte pronta para revisão, instalação não realizada, diagnóstico real bloqueado. T06: diretório independente no Google Drive criado, existência e acesso privado confirmados; sem importação e sem publicação do link. T02/T04 preservadas. Nenhuma alteração na hospedagem.

@@ -6,3 +6,6 @@ Próxima atividade: validar CI e estado vivo em leitura autorizada, pesquisar op
 
 ## Encerramento do ciclo
 F00 documental concluída: 13 arquivos conferidos no commit 762aabdeb9f89a5931f4e047e3d50f33fc3ef016. F01 em andamento: inventário inicial publicado; comparação tecnológica, CI, estado vivo e host pendentes. A prioridade é #1 e continuidade de #2.
+
+## Ciclo F01 — pesquisa tecnológica
+Diagnóstico documental e matriz publicados e conferidos em f053b928b7d43f047dd76ba3cc21324e39437a47. Candidato preferencial: PHP/PDO e MySQL/MariaDB InnoDB, condicionado ao host, com grafo lógico e visualização desacoplada. CI sem resultado recuperável; API pública inacessível pela ferramenta; estado vivo e limites do host pendentes. Próxima atividade: obter evidências somente leitura de CI/host e preparar piloto isolado com dados sintéticos, sem provisionar produção.

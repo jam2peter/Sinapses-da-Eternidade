@@ -4,3 +4,5 @@ A fonte histórica e canônica dos ADRs permanece [docs/DECISOES.md](docs/DECISO
 D-011: adotar ECC AgentShield como auditoria complementar de configuração, com práticas TDD/revisão em AGENTS.md e docs/ECC.md. Decisão técnica autorizada neste ciclo; manter execução isolada, sem secrets, autofix ou deploy, sem substituir Quality Gate. Cobertura inicial limitada e integridade da cadeia npm pendente de avaliação.
 
 D-012: contrato lógico v1 portável, UUIDs, revisão append-only por comparação de snapshots, dimensões independentes, dependências tipadas e projeção conservadora antes da travessia. PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46. Proposta técnica preliminar, sem banco, API, ACL autenticada ou migração. Preservar mapeamento de IDs legados. Auto-relações fora do protótipo inicial.
+
+D-013: para o piloto T02, usar MySQL 8 nativo do runner Ubuntu 24.04 descartável em vez de service container; driver conferido, schema e credenciais sintéticas locais, sem acesso à hospedagem. Evidência run 46838868698. Escolha experimental, não decisão definitiva de stack nem autorização de produção.

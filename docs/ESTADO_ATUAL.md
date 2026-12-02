@@ -30,3 +30,6 @@ PR #9 integrado 05ce334c9522f14b70351b7e6ff78b901cbe5da9; execução MySQL espec
 
 ## T03 e T06
 T03: extensão de diagnóstico interno em PR central #551, QA específica e sete workflows PASS; fonte pronta para revisão, instalação não realizada, diagnóstico real bloqueado. T06: diretório independente no Google Drive criado, existência e acesso privado confirmados; sem importação e sem publicação do link. T02/T04 preservadas. Nenhuma alteração na hospedagem.
+
+## T16 — recuperação experimental
+PR #11 integrado 1850ad3c4192ed65b90199e8287c2d5e56ee7c2e; MySQL 8.0.46, oito tabelas, 10 registros, comparação integral, digest, adulteração e rollback PASS. Ver PILOTO_RECUPERACAO.md. F01 ainda em andamento, T03 bloqueada por TCP e redirect HTTPS não reconhecido; login não confirmado. T05 pendente de isolamento, produção e recuperação integral.

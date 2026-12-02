@@ -3,6 +3,7 @@ Registro técnico histórico em [docs/VALIDACAO.md](docs/VALIDACAO.md), V-001 a 
 - F00: 13 documentos conferidos, protocolo 001 integral.
 - Web MySQL: health interno PASS; diagnóstico externo TCP_CONNECTION_FAILED, sem confirmação de versão/grants.
 - CI existente Sinapses: run 46814882422 PASS; piloto SQL específico não confirmado.
-- Progresso R01–R18: nenhuma contagem completa auditada neste ciclo; mapear cada requisito a testes/evidências, calcular estimativa pela fração validada e indicar itens parciais.
+- Progresso de aceite conservador inicial: R18 validado quanto a registros versionados, links e continuidade; R01–R17 ainda sem aceite integral. 1/18 = 5,6%, não percentual de implementação.
 - Governança autônoma: protocolo, arquivos, agendamento e primeira execução devem ser verificados separadamente. Agendamento criado não prova que uma execução futura tenha ocorrido.
 Critérios finais: todos requisitos, testes de privacidade, integridade, concorrência, exportação, restauração, mobile, IA, auditoria e aprovação/publicação aplicáveis. Não marcar concluído sem evidência.
+- V-A01: 15 arquivos conferidos por leitura remota no SHA f0cbd4c72ee23efcf3e77b16c079e51579e76f31; PROMPT.md blob igual ao mestre (7c518e29799f3bd9076a1f047a001bfd467a23cc). Criação do agendamento horário retornou sucesso e is_enabled=true; primeira execução futura não confirmada. T02: dois arquivos revisados com readback exato no head fd54f3b1bc70b439eba7c01ab2e147d9667651a1; consulta de runs sem resultado, não declarar PASS.

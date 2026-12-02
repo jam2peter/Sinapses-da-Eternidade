@@ -25,3 +25,45 @@ jobs:
         run: python3 scripts/check_snapshot.py
       - name: Test synapses lifecycle
         run: python3 -m unittest discover -s tests/estudos -p 'test_*.py' -v
+  mysql-graph:
+    if: github.repository == 'jam2peter/Sinapses-da-Eternidade' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'pilot/t02-current-main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify disposable runner and PHP driver
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          if ! php -m | grep -qi '^pdo_mysql$'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y php-mysql
+          fi
+          php -m | grep -qi '^pdo_mysql$'
+          php -l experiments/mysql-graph/pilot.php
+      - name: Start runner-local MySQL 8 and create disposable schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Ubuntu 24.04 hosted image ships MySQL 8 and a synthetic root password.
+          # Never connect to the hosting provider or use repository secrets.
+          sudo systemctl start mysql.service
+          export MYSQL_PWD=root
+          mysql --protocol=socket -uroot --batch --skip-column-names -e 'SELECT VERSION()' | grep '^8\.0\.'
+          mysql --protocol=socket -uroot <<'SQL'
+          CREATE DATABASE sinapses_pilot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+          CREATE USER 'pilot'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'pilot'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT ALL PRIVILEGES ON sinapses_pilot.* TO 'pilot'@'localhost';
+          GRANT ALL PRIVILEGES ON sinapses_pilot.* TO 'pilot'@'127.0.0.1';
+          SQL
+          unset MYSQL_PWD
+          echo MYSQL_RUNNER_LOCAL=PASS
+      - name: Execute exact disposable pilot
+        shell: bash
+        run: |
+          set -euo pipefail
+          php experiments/mysql-graph/pilot.php

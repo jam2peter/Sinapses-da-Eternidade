@@ -7,3 +7,5 @@
 - D-005 — Candidato preferencial para piloto: SQL transacional MySQL/MariaDB + PHP/PDO; grafo lógico com IDs próprios; 3D e IA desacopladas. Fundamentação em MATRIZ_TECNOLOGICA.md. Proposta reversível do assistente, condicionada ao host, segurança e teste de carga; não é aprovação de stack nem autorização de produção.
 
 - D-006 — Piloto experimental SQL em branch separada e PR em rascunho, MySQL 8 efêmero no runner hospedado, sem acesso à produção. Escolha operacional reversível do assistente para testar grafo e proveniência; não aprova stack definitiva. Proposta de operação de diagnóstico estreito no Site Control ainda não implementada nem publicada.
+
+- D-007 — Aproveitar infraestrutura Web existente, conforme autorização do proprietário de 02/12/2026; fonte central permanece autoridade. Importar apenas inventário sanitizado e evidências. Proposta técnica reversível: schema e usuário exclusivos, prefixo organizacional sde_, URL candidata apps/sinapses-da-eternidade, deploy via controle central. Nenhuma concessão de privilégios, provisão ou publicação efetivada. Não tratar prefixo como isolamento de segurança.

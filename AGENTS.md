@@ -9,3 +9,6 @@
 
 ## Governança do projeto independente
 Antes de qualquer atividade substantiva, leia integralmente `INSTRUCOES_DO_PROJETO_SINAPSES.md` e `docs/PROTOCOLO_MESTRE.md` na branch oficial; confirme identidade, revisão e commit, consulte estado, roadmap, requisitos, continuidade e issues relevantes. Preserve as regras editoriais e de produção acima. Não considere uma hipótese validada por inferência. Não declare testes ou publicação sem evidências.
+
+## Execução autônoma e retomada
+Rotina padrão aprovada em 02/12/2026: docs/PROTOCOLO_EXECUCAO_AUTONOMA.md. Consulte PLAN.md, STATE.md, TASKS.md e último registro em CHECKPOINTS/. Avance automaticamente nas tarefas independentes, preserve evidências, atualize registros, não aguarde comandos ordinários. Cada ciclo deve verificar concorrência, autorização, SHA, testes e impedimentos. Não presumir disponibilidade contínua de executor nem afrouxar gates de segurança/publicação.

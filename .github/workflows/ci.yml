@@ -1,0 +1,27 @@
+name: Sinapses CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate PHP
+        run: find deployments -name '*.php' -exec php -l {} \;
+      - name: Validate JavaScript
+        run: |
+          set -e
+          find deployments/estudos-organizacao \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+          node --test tests/estudos/universe.test.mjs
+      - name: Validate catalogue integrity
+        run: python3 scripts/check_snapshot.py
+      - name: Test synapses lifecycle
+        run: python3 -m unittest discover -s tests/estudos -p 'test_*.py' -v

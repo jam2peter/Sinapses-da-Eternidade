@@ -15,3 +15,6 @@ Conectividade do banco da infraestrutura JamPeter confirmada por Site Control /s
 
 ## Ciclo F01 — piloto de persistência
 PR #3 em rascunho: esquema experimental de oito tabelas e testes MySQL 8 descartável em branch pilot/f01-mysql-graph, head 1e24d48c348d808845635523d088c96f7caf2a80. CI existente validada no run 46814882422 (success); teste MySQL específico sem resultado recuperável. Versão e grants da hospedagem ainda pendentes; não foi localizada operação allowlisted de diagnóstico detalhado. Ver PILOTO_MYSQL.md. F01 continua; sem merge, banco de produção ou migração.
+
+## Ciclo F01 — importação da infraestrutura Web
+Inventário sanitizado importado e conferido em 4d613a7b9997acd0d5a92857f215f02f850a48a1; fontes fixadas ao commit Web 0152bf20c9a449ab3ca0257222997466b7132794. Site Control e executor confirmados por health e deploy.status (run 46815885924, executor_installed=true). Autorização do proprietário para prosseguir e importar registrada. PR #3 continua em rascunho; somente CI existente confirmada. Versão/grants/isolamento do MySQL do Sinapses e teste específico do piloto ainda pendentes. Nenhum banco provisionado, código publicado ou dado migrado.

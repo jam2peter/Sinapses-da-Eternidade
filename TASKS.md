@@ -4,7 +4,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 |---|---|---|---|---|
 | T00 | Governança inicial | — | VALIDATED | protocolo 001 e readback 13 arquivos, checkpoint 762aabd |
 | T01 | Inventário, matriz e infraestrutura Web | T00 | VALIDATED | docs/REQUISITOS.md, MATRIZ_TECNOLOGICA.md, INVENTARIO_JAMPETER_WEB.md; validação documental |
-| T02 | CI do piloto SQL isolado | T01 | IN_PROGRESS | PR #9, head 6b92a4c195d4f456a58b28399d50a3be20f0cf5f; PR #3 draft histórico; log MySQL específico pendente |
+| T02 | CI do piloto SQL isolado | T01 | IN_PROGRESS | PR #9, head 68b18074f3bd846edff7d063422680f82a4b598c; run 46838868698/job 143314029070 iniciado, driver e schema PASS; teste completo em andamento na consulta |
 | T03 | Diagnóstico host-side, versão e grants | T01 | READY | Web #549; externo TCP_CONNECTION_FAILED, não repetir; operação específica autorizada com saída sanitizada |
 | T04 | Ontologia e contrato de dados preliminar | T01 | VALIDATED | PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; 16 testes sintéticos PASS; não schema definitivo |
 | T05 | Arquitetura definitiva e esquema exclusivo | T02,T03,T04 | BLOCKED | isolamento, versão, backup/restore, credenciais próprias e migração testada |

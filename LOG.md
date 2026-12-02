@@ -5,3 +5,4 @@
 - 02/12/2026: diagnóstico autenticado Web #550 integrado b6baf00; execução 46822844014 falhou na conexão TCP externa sem escrita ou exposição; checkpoint técnico 4136cee.
 - 02/12/2026 03:26 BRT: proprietário instituiu execução autônoma contínua, retomada horária e persistência; issue #4. Protocolo original e complementar publicados, fila e plano inicializados.
 Registre cada ciclo com horário, tarefa, ação, resultado, SHA/evidências, impedimento e próximo passo. Não estimar atividade anterior como tempo contínuo.
+- 02/12/2026 03:31 BRT: criação do agendamento horário confirmada, próxima execução prevista 04:31 BRT. Readback de 15 arquivos no commit f0cbd4c72ee23efcf3e77b16c079e51579e76f31; PROMPT.md tem o mesmo blob do mestre. T02 retomada imediatamente: PR #3 head fd54f3b1bc70b439eba7c01ab2e147d9667651a1, verificações cumulativas e eventos CI/concurrency ajustados; resultado do novo workflow ainda não recuperado. Sem produção alterada.

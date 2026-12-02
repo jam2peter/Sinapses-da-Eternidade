@@ -16,3 +16,6 @@
 | IA | sugere relações, não aprova automaticamente | Regra normativa |
 
 Lacunas: tipos extensíveis, cardinalidades, taxonomia formal, distinção classificação/aprovação, regras de visibilidade transitiva, mapeamento do catálogo sem alterar originais.
+
+## Contrato lógico v1
+Cinco classes executáveis: nó, sinapse, referência, recurso, janela. Tipos configuráveis por classe; UUID e revisão sequencial; classificação epistemológica (13 categorias), fundamentação, aprovação, visibilidade e origem independentes. Projeção pública conservadora por dependências em ponto fixo antes da travessia, com IDs apenas. Ver [docs/CONTRATO_DADOS.md](docs/CONTRATO_DADOS.md). Não confundir metadado reviewer com autenticação; publicação e metadados completos ainda pendentes.

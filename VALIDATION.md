@@ -21,3 +21,5 @@ Critérios finais: todos requisitos, testes de privacidade, integridade, concorr
 
 - V-A08: T06 VALIDATED no escopo de diretório independente. Busca Drive por nome/termos sem resultados; criação e readback autenticados confirmaram pasta e shared=false, permissão owner somente. Sem importação ou alteração de compartilhamento. Identificador e URL restritos ao proprietário, omitidos deste repositório público.
 - Complemento V-A07: sete workflows do PR central #551 success, incluindo QA específica, ECC e regressões; sem merge ou instalação, diagnóstico real não validado.
+
+- V-A09: PR central #552 head fbc6aa9a9cf5e55a318c6f136ca37a038b51850f, self-test run 46848665028/job 143347376002 success (MYSQL_DIAGNOSTIC_SELF_TEST=PASS), diagnose skipped em PR. DNS local indisponível, sem autenticação nova ou armazenamento de Secrets. Não valida T03/T05.

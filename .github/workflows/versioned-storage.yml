@@ -1,0 +1,86 @@
+name: Sinapses versioned storage
+on:
+  pull_request:
+    paths:
+      - 'app/storage/**'
+      - 'tests/storage/**'
+      - '.github/workflows/versioned-storage.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app/storage/**'
+      - 'tests/storage/**'
+      - '.github/workflows/versioned-storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  storage:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [mariadb, mysql]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      DB_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare native database on disposable hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          if [ "$DB_ENGINE" = mariadb ]; then
+            sudo systemctl stop mysql.service || true
+            sudo apt-get update -qq
+            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y mariadb-server mariadb-client php-mysql
+            sudo systemctl start mariadb.service
+            sudo mariadb --protocol=socket -NBe 'SELECT VERSION()' | grep -E '^10\.11\.[0-9]+.*MariaDB'
+          else
+            if ! php -m | grep -qi '^pdo_mysql$'; then
+              sudo apt-get update -qq
+              sudo apt-get install -y php-mysql
+            fi
+            sudo systemctl start mysql.service
+            MYSQL_PWD=root mysql --protocol=socket -uroot -NBe 'SELECT VERSION()' | grep '^8\.0\.'
+          fi
+          php -m | grep -qi '^pdo_mysql$'
+          php -l app/storage/VersionedStore.php
+          php -l tests/storage/integration.php
+      - name: Apply initial migration as separate administrator
+        shell: bash
+        run: |
+          set -euo pipefail
+          db() {
+            if [ "$DB_ENGINE" = mariadb ]; then
+              sudo mariadb --protocol=socket "$@"
+            else
+              MYSQL_PWD=root mysql --protocol=socket -uroot "$@"
+            fi
+          }
+          db -e 'CREATE DATABASE sinapses_storage_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
+          test "$(db -NBe "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='sinapses_storage_ci'")" = 0
+          db sinapses_storage_ci < app/storage/migrations/001_initial.sql
+          digest="$(sha256sum app/storage/migrations/001_initial.sql | cut -d ' ' -f1)"
+          test "${#digest}" = 64
+          db sinapses_storage_ci -e "INSERT INTO sde_schema_migrations VALUES (1,'$digest')"
+          db sinapses_storage_ci < tests/storage/seed_public.sql
+          db <<'SQL'
+          CREATE USER 'sde_runtime_ci'@'localhost' IDENTIFIED BY 'synthetic-ci-only';
+          CREATE USER 'sde_runtime_ci'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT SELECT ON sinapses_storage_ci.* TO 'sde_runtime_ci'@'localhost';
+          GRANT SELECT ON sinapses_storage_ci.* TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT INSERT, UPDATE(head_revision) ON sinapses_storage_ci.sde_entities TO 'sde_runtime_ci'@'localhost';
+          GRANT INSERT, UPDATE(head_revision) ON sinapses_storage_ci.sde_entities TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT INSERT ON sinapses_storage_ci.sde_revisions TO 'sde_runtime_ci'@'localhost';
+          GRANT INSERT ON sinapses_storage_ci.sde_revisions TO 'sde_runtime_ci'@'127.0.0.1';
+          GRANT INSERT ON sinapses_storage_ci.sde_dependencies TO 'sde_runtime_ci'@'localhost';
+          GRANT INSERT ON sinapses_storage_ci.sde_dependencies TO 'sde_runtime_ci'@'127.0.0.1';
+          SQL
+      - name: Run integration suite using restricted application account
+        env:
+          SDE_STORAGE_TEST: '1'
+        run: php tests/storage/integration.php

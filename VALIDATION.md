@@ -12,3 +12,5 @@ Critérios finais: todos requisitos, testes de privacidade, integridade, concorr
 
 - V-A03: T04, PR #8, merge 60279a77fd2015fd18f3d82009c14090f1640c46; CI run 46833986063/job 143297734836 PASS, 16 testes novos, 17 Python no total. ECC 46833985961 PASS. Contrato sintético e filtragem de IDs, não CRUD, autenticação, persistência ou publicação; sem aceite integral adicional.
 - V-A04: consulta do agendamento confirmou primeira execução recorded_status=completed, 04:34:15–04:34:33 BRT; resultado declarou somente leitura e ausência de checkpoint/escrita. Confirma disparo, não retomada produtiva. T13 permanece em andamento.
+
+- V-A05: T02 PR #3 head 9e289efb7b80760bb5290c7af7c75c43e32c4e6c, ECC 46837063446 success; sem teste MySQL recuperado. PR #9 head 6b92a4c195d4f456a58b28399d50a3be20f0cf5f, base atual bf8e34be; blobs schema/pilot idênticos e workflow CI revisado. A execução SQL ainda não comprovada. Não contar como validação T02. Visibilidade private confirmada pelo get_repo; alteração não executada.

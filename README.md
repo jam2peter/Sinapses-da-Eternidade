@@ -14,3 +14,6 @@ python3 scripts/check_snapshot.py
 python3 -m unittest discover -s tests/estudos -p 'test_*.py' -v
 node --test tests/estudos/universe.test.mjs
 ```
+
+## Protocolo mestre e evolução da plataforma
+O Sinapses é um projeto independente de gestão avançada de conhecimento, não limitado ao catálogo de estudos. O snapshot existente é base de referência. Consultar [instruções permanentes](INSTRUCOES_DO_PROJETO_SINAPSES.md), [protocolo mestre — revisão 001](docs/PROTOCOLO_MESTRE.md), [estado atual](docs/ESTADO_ATUAL.md), [requisitos](docs/REQUISITOS.md), [roadmap](docs/ROADMAP.md), [arquitetura preliminar](docs/ARQUITETURA.md), [ontologia preliminar](docs/ONTOLOGIA.md), [decisões](docs/DECISOES.md), [validação](docs/VALIDACAO.md) e [continuidade](docs/CONTINUIDADE.md). A fase 01 está em andamento; não há homologação da plataforma nova nem transferência de autoridade de produção.

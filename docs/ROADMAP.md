@@ -14,3 +14,5 @@ Data: 02/12/2026. Governado pelo protocolo mestre revisão 001.
 - F11: validação, aprovação, implantação.
 - F12: evolução contínua.
 O snapshot anterior é referência reutilizável, não homologação. Gates de segurança, integridade, compatibilidade e aprovação em cada fase; sem cronograma ou stack definitivos.
+
+Atualização F01: inventário, diagnóstico documental e matriz comparativa entregues. Restam evidências de CI/host/estado vivo (#1) e piloto técnico isolado (#2). F02 não iniciada formalmente.

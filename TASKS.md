@@ -30,3 +30,7 @@ Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED 
 | T07c | Auditoria durável e ACL de operações | T07b | READY | definir matriz de permissões, eventos append-only e testes de autorização; sem produção |
 
 Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T02 ou T03 dependerem de terceiro, registre BLOCKED e prossiga T04/T06, sem abrir outro fluxo concorrente. Atualize critérios e decomponha tarefas em subitens quando necessário.
+
+
+## Fila Rev002 — 04/12/2026
+T03 substituído na arquitetura atual pelo preflight Wiki do módulo; código ativo, prova de execução real/grants pendente. T19/T07a/T20 legados históricos, não criar login ou app paralelo. R11 texto e caminhos em produção, semântica e arquivos pendentes. Staging acervo #23/#24 validado no snapshot, recuperar 18 mídias e reconciliar 16 estudos; sem publicação automática. READY: migração versionada e CRUD Manager em CI efêmero, acervo, ACL, bibliografia. Ver [PROGRESS.md](PROGRESS.md).

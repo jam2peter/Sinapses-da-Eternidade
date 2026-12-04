@@ -16,3 +16,7 @@
 | E12 | Homologação MariaDB | docs/HOMOLOGACAO_MARIADB.md, .github/workflows/mariadb-homologation.yml, PR #13 | VALIDATED: grafo, recuperação, autenticação local; sem persistência durável ou produção |
 | E13 | Editor protegido inicial | docs/EDITOR_CONHECIMENTO.md, app/admin/knowledge.php, PR #21 | VALIDATED no escopo inicial; matriz 46925792430 PASS; sem produção |
 Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada entrega. Nenhuma implantação da nova aplicação ocorreu.
+
+
+## Revisão 002
+Marcos cumulativos M01–M05 e G01, com estados e evidências não duplicados: [PROGRESS.md](PROGRESS.md). O inventário E00–E13 é histórico, não confundir com o módulo atual. Staging #23/#24 integrado; quatro marcos funcionais de código ativo no Sinapses 1.3.0.

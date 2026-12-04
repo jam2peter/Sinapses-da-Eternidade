@@ -1,0 +1,57 @@
+name: Sinapses Manager schema v1
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [mysql, mariadb]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install disposable database
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          if ! php -m | grep -qi '^pdo_mysql$'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y php-mysql
+          fi
+          if [ "$ENGINE" = mariadb ]; then
+            sudo systemctl stop mysql || true
+            sudo apt-get update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y mariadb-server
+            sudo systemctl start mariadb
+            sudo mariadb -e "SELECT VERSION()" | grep MariaDB
+            sudo mariadb <<'SQL'
+          CREATE DATABASE sinapses_manager_ci CHARACTER SET utf8mb4;
+          CREATE USER 'sinapses_ci'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT ALL PRIVILEGES ON sinapses_manager_ci.* TO 'sinapses_ci'@'127.0.0.1';
+          SQL
+          else
+            sudo systemctl start mysql
+            MYSQL_PWD=root mysql -uroot --protocol=socket -e 'SELECT VERSION()' | grep '8\.0\.'
+            MYSQL_PWD=root mysql -uroot --protocol=socket <<'SQL'
+          CREATE DATABASE sinapses_manager_ci CHARACTER SET utf8mb4;
+          CREATE USER 'sinapses_ci'@'127.0.0.1' IDENTIFIED BY 'synthetic-ci-only';
+          GRANT ALL PRIVILEGES ON sinapses_manager_ci.* TO 'sinapses_ci'@'127.0.0.1';
+          SQL
+          fi
+      - name: Validate fixed schema and storage
+        env:
+          SINAPSES_SCHEMA_CI: '1'
+        run: |
+          set -euo pipefail
+          php -l app/manager/SchemaV1.php
+          php -l app/manager/VersionedStore.php
+          php tests/manager/schema.php

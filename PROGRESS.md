@@ -1,4 +1,76 @@
 # Evolução acumulada — Sinapses da Eternidade
+
+**Ciclo:** 04/12/2026 BRT — investigação orientada à pergunta, Manager 0.3.58 / Sinapses 1.5.0. **Normas:** Revisão 002 e PDC-001. **Registro de código:** [Web PR #595](https://github.com/jam2peter/JamPeter-Web-Infrastructure/pull/595), main `86ce741ffb2df1ed0db73457920f3f343e6c7260`; **governança:** [Sinapses PR #27](https://github.com/jam2peter/Sinapses-da-Eternidade/pull/27), main `6463de96913561a4aa696cff246e5609f79ba131`. A meta operacional de pelo menos um requisito **integralmente homologado** por ciclo **não foi cumprida**; entrega funcional M08 aprovada e ativada não é equivalente a R10 ACCEPTED.
+
+## Indicadores cumulativos: marcos funcionais distintos
+
+| Indicador e escopo | Antes (ciclo 1.4.0) | Avanço neste ciclo | Acumulado |
+|---|---:|---:|---:|
+| Marcos de implementação M01–M08 | 7 | +1 (M08) | 8 |
+| Marcos com testes automatizados aprovados | 7 | +1 (M08) | 8 |
+| Marcos integrados na main dos repositórios oficiais | 7 | +1 (M08) | 8 |
+| Marcos de código com seleção ativa comprovada no Manager | 4 | +2 (M07, M08) | 6 |
+| Marco normativo G01 separado | 1 | +0 | 1 |
+| Requisitos integralmente homologados (histórico) | 1/18 | +0 | 1/18 |
+| Percentual de homologação | 5,56% | +0,00 p.p. | 5,56% |
+
+**Regra de contagem:** documentação, revisões de texto, commits, PRs, rebase, retestes, CI, hash, staging e checkpoint não criam marcos funcionais. M07 foi implementado/integrado/testado antes, e **apenas agora** entrou no contador de seleção ativa, sem somar implementação novamente. M08 é o dossiê de investigação, funcionalidade nova da versão 1.5.0. M05 staging não é contado como segunda biblioteca. “Código ativo” nesta matriz significa seleção `sinapses 1.5.0`, `enabled=True`, `deleted=False`, integridade aprovada, mais testes funcionais no CI. Não significa homologação de interação humana real em navegador, dados SQL vivos ou R01–R18.
+
+## Marcos M01–M08 (estado cumulativo)
+
+| Marco | Situação acumulada | Evidência representativa |
+|---|---|---|
+| M01 — interface única 3D/2D | Ativo, permanece em 1.5.0 | #569/#570, 47257492156; 47276653888 |
+| M02 — pesquisa PT/HE | Ativo, permanece em 1.5.0 | #574, 47257492156; 47276653888 |
+| M03 — caminhos/metadados | Ativo, permanece em 1.5.0 | #574, 47257492156; 47276653888 |
+| M04 — preflight cofre Wiki | Código ativo; conexão real não homologada | #575, 47257492156; 47276653888 |
+| M05 — staging de 23 textos e 18 SVG | Integrado, não é runtime independente | Sinapses #23/#24; Web #578, 47260330553 |
+| M06 — SchemaV1 / VersionedStore | Testado MariaDB/MySQL, na main Sinapses; ainda fora do runtime Manager | Sinapses #25, 47259944682/47260691196 |
+| M07 — galeria verificada 18 SVG/6 visíveis | Código ativo via módulo 1.5.0, testado incluindo sala limpa de mídia | Web #580/#583; 47276476480; 47276653888 |
+| M08 — dossiê de investigação | Implementado, testado, main Web e código selecionado ativo na 1.5.0 | Web #595, merge 86ce741, 47276476589, 47276476483, 47276653888 |
+
+## Matriz R01–R18 (anterior → avanço deste ciclo → acumulado)
+| ID | Estado anterior | Avanço do ciclo | Estado acumulado e pendências |
+|---|---|---|---|
+| R01 | Parcial: módulo autossuficiente e schema em staging | Sem nova mudança de independência | Parcial: instalação limpa integral e SQL Wiki real |
+| R02 | Parcial: catálogo e contrato SQL sem CRUD no Manager | Leitura da pergunta; sem criação/edição | Parcial: CRUD e tipos configuráveis |
+| R03 | Parcial: versionamento experimental | Origem e revisão exibidas, sem operações de histórico | Parcial: deduplicação, edição em massa, concorrência e ACL |
+| R04 | Parcial: 18 SVG no pacote, seis da amostra | Seleção 1.5.0 comprova código da galeria ativo; testes mantidos | Parcial: upload, licenças, N:N e mídia integral |
+| R05 | Parcial: referências pesquisáveis | Referências do estudo exibidas no dossiê sem atribuí-las como prova da hipótese | Parcial: import/export BibTeX/RIS/CSL-JSON e citações |
+| R06 | Parcial: sinapses e caminhos no catálogo | Dossiê lista somente sinapses explícitas por classificação | Parcial: CRUD integrado ao banco Wiki |
+| R07 | Parcial: tipos epistemológicos no catálogo | Hipóteses discriminadas, ausência de conclusão explícita, regressão PASS | Parcial: refutação, evidências e aprovação persistidas |
+| R08 | Parcial: grafo 3D/2D e caminhos | Sem mudança visual no grafo | Parcial: filtros, histórico e carga |
+| R09 | Pendente: IA opcional | Nenhuma geração ou aprovação por IA | Pendente: sugestões rastreáveis, GraphRAG/agentes |
+| R10 | Parcial: 16 portas e estrutura SQL | Dossiê interno por ID com pergunta/origem/fontes/sinapses; testes e seleção em produção PASS | Parcial: CRUD, evidências por hipótese, persistência e ACL |
+| R11 | Parcial: texto/caminhos/metadados | Resultado de pesquisa direciona à pergunta exata | Parcial: semântica, arquivos e similaridade |
+| R12 | Parcial: editorial/TTS e staging | Sem alteração de publicações ou aprovações | Parcial: fluxo editorial, impacto e aprovações |
+| R13 | Parcial: interface responsiva | Rota de dossiê dentro da página única do Manager, render testado | Parcial: PWA e testes reais de dispositivos |
+| R14 | Parcial: matriz tecnológica e benchmarks | Nenhuma mudança de stack nem benchmark produtivo | Parcial: desempenho/carga da solução final |
+| R15 | Parcial: autenticação Manager e pré-vistoria SQL | Rejeição de IDs/duplicatas/arestas ocultas e HTML inseguro em testes | Parcial: ACL granular, auditoria persistida e uploads |
+| R16 | Parcial: schema testado e acervo staged | Nenhuma DDL/DML ou migração Wiki real | Parcial: backup/restore completo, isolamento e banco vivo |
+| R17 | Parcial: CI e OIDC; sync antes HTTP503 | CI/ECC PASS, release readback, modules.sync HTTP200, seleção 1.5.0 e integridade PASS | Parcial: instalação limpa total, workflow editorial e aceites integrais |
+| R18 | Aceite histórico 1/18 | Continuidade documental/ledger atualizados; sem segunda homologação | Aceite histórico preservado; auditoria final pendente |
+
+## Testes, integração e implantação verificados
+
+- **PR Web #595** head `053960fd982c08bbab8c7eccfb39e09c7d879a6e` e merge na main `86ce741ffb2df1ed0db73457920f3f343e6c7260`. `JPM_SINAPSES_INVESTIGATION=PASS`: estudo EST-000/porta EST-000-P001; ausência de fontes não fabrica bibliografia; classificação de hipóteses; ID desconhecido e duplicado rejeitados; exclusões editoriais; não exibição de dados ocultos; escape de XSS; fluxo interno. `JPM_SINAPSES_INTERFACE=PASS`, `JPM_SINAPSES_SINGLE_ENTRY=PASS`, `JPM_SINAPSES_AUTO_REPLACE_TEST=PASS`.
+- **CI de PR:** [interface 47276476589](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47276476589) success; [galeria 47276476480](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47276476480) success (`SINAPSES_CLEAN_ROOM_MEDIA=PASS`); [ECC 47276476483](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47276476483) success. Sinapses documentação #27: CI 47276597362, ECC 47276597202, Schema v1 47276597256 success.
+- **Release em produção pelo canal OIDC:** [run 47276653888](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47276653888) success, `JPM_RELEASE_READBACK=PASS 0.3.58 cd0dc6d6ef029c8877018ec15027f6b393bd24ec6a67742138b18f20be5a5601`, `JPM_MODULE_SYNC_ATTEMPT=1 HTTP_200`, `JPM_MODULE_SYNC_LIVE=PASS 0.3.58 19`, `JPM_MODULE_SELECTION sinapses 1.5.0 1.5.0 True False`, `JPM_MODULE_INTEGRITY_LIVE=PASS 17 19`. Galeria e investigação passaram no teste de fonte executado no release. Monitor `JPM_MONITOR_LIVE=PASS 76`. Gateway 503 do ciclo anterior deixou de bloquear esta sincronização: não inferir resolução de todas as causas históricas.
+- **Limitações:** a UI administrativa autenticada em navegador não foi exercitada interativamente nesta sessão. Cofer Wiki: nem `SELECT 1` real nem privileges nem migração real do Sinapses; não declarar R16 ou R10 aceitos. EST-000 preservado; EST-022/023 continuam fora das listas ativas, arquivos históricos preservados. Sem nova credencial, tabela Wiki modificada, DDL/DML, novo custo, login paralelo ou publicação editorial.
+
+## Próximas tarefas técnicas
+
+1. Adaptar SchemaV1/VersionedStore ao módulo Manager com ACL Manager, backup e `sinapses_` em sandbox MariaDB/MySQL; somente após preflight real `SELECT 1` e privilégios estudar migração autorizada.
+2. Evoluir M08 para CRUD de janelas e evidências favoráveis/contrárias, referências por hipótese, revisão crítica, concorrência, histórico e permissão.
+3. Reconciliar 16 estudos ainda fora da amostra ativa e mídia histórica; preservar EST-000, excluir EST-022/023 dos mapas e publicações.
+4. Executar instalação limpa completa sem fontes legadas e verificação funcional humana autenticada em computadores/celulares.
+
+**Duração ativa do ciclo:** desconhecida (não mensurada). Nenhuma estimativa inferida a partir de horários de commits e CI.
+
+---
+
+## Registro histórico preservado do ciclo anterior — galeria 1.4.0 (não é o estado mais recente)
+
 **Referência:** 04/12/2026 (BRT). **Normas:** Revisão 002 / PDC-001. Contar marcos distintos da versão atual, sem somar rebase, reteste, documentação ou checkpoint. Teste não equivale a implantação, e release do núcleo não equivale à seleção ativa do módulo.
 
 | Indicador | Ciclo anterior | Diferença | Acumulado |

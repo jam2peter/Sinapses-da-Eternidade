@@ -19,3 +19,6 @@ Lacunas: tipos extensíveis, cardinalidades, taxonomia formal, distinção class
 
 ## Contrato lógico v1
 Cinco classes executáveis: nó, sinapse, referência, recurso, janela. Tipos configuráveis por classe; UUID e revisão sequencial; classificação epistemológica (13 categorias), fundamentação, aprovação, visibilidade e origem independentes. Projeção pública conservadora por dependências em ponto fixo antes da travessia, com IDs apenas. Ver [docs/CONTRATO_DADOS.md](docs/CONTRATO_DADOS.md). Não confundir metadado reviewer com autenticação; publicação e metadados completos ainda pendentes.
+
+## Evolução 04/12/2026 — dossiê de investigação (M08)
+O **dossiê** é uma projeção de leitura de uma janela/porta cadastrada, ligada ao estudo de origem (ID e revisão), pergunta, premissa, referências do estudo e sinapses explicitamente existentes. A fonte do estudo **não** prova automaticamente a hipótese da porta; uma resposta textual **não** equivale a conclusão homologada. R07/R10 seguem parciais até evidências por janela, revisão crítica, CRUD, histórico e ACL. Projeto ancorado em EST-000; Torá premissa metafísica, sem inferência científica. Formulação e critérios em [EVOLUCAO_INVESTIGACAO_ORIENTADA](docs/EVOLUCAO_INVESTIGACAO_ORIENTADA.md).

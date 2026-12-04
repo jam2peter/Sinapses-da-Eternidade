@@ -40,3 +40,10 @@ T05-dev Rev002: schema/store #25 CI validada e main integrada; T05-prod pendente
 
 
 Rev002 M07 — galeria SVG no bundle, Web #580/#583 PASS e main; seleção do módulo 1.4.0 BLOCKED por modules.sync 503. READY: resolver/diagnosticar gateway, ativação com readback, integração SQL Wiki, ACL, bibliografia. O teste de sala limpa cobre apenas a galeria.
+
+## Fila posterior à entrega M08 — 04/12/2026
+- **M08 / R10-R07 — entrega parcial validada e ativa:** dossiê por pergunta, fontes de origem, relações explícitas e limites epistemológicos; Web #595 merge `86ce741ffb2df1ed0db73457920f3f343e6c7260`; CI interface 47276476589, mídia 47276476480, ECC 47276476483 PASS, release/seleção 47276653888 PASS. **Não marcar R10 ou R07 ACCEPTED**.
+- **READY prioritária — R10/R02/R16:** adaptar o VersionedStore ao módulo Manager sem segunda autenticação; modelar CRUD de janelas com validação de acesso, edição otimista e rastreabilidade, usando apenas CI MariaDB/MySQL efêmero até preflight/grants Wiki real. Critérios: persistência isolada `sinapses_`, histórico, CSRF, ACL, teste de conflito/revisão, rollback e backup/restore; sem tocar Wiki.
+- **READY independente — acervo e fontes:** reconciliar 16 estudos históricos não incorporados à amostra, distinguir ativos/excluídos (EST-022/023 fora de mapas e publicações), migrar mídias com hash e proveniência; sem autoaprovação editorial.
+- **READY independente — ACL e auditoria:** definir permissões baseadas na sessão Manager e eventos append-only, sem login paralelo.
+- **Pendências gerais:** biblioteca/bibliografia import-export, semântica, IA opcional, PWA, instalação limpa integral e aprovação R01–R18. Histórico 1/18, 5,56%; progresso cumulativo [PROGRESS.md](PROGRESS.md).

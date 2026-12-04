@@ -11,3 +11,5 @@ D-014 — Proprietário determinou em 02/12/2026 o uso de MariaDB para concluir 
 
 
 D-015 (decisão técnica Rev002): schema próprio sinapses_ com DDL constante, lock e ledger; falha parcial exige diagnóstico, não adoção ou limpeza automática. Reutilizar contrato T18 sem autenticação paralela. D-016: recuperar SVG por hash em repositório central privado; staging não autoriza publicação nem dependência de runtime.
+
+**D-017 — decisão técnica de interface e método investigativo (04/12/2026):** priorizar a pergunta e o dossiê de investigação dentro da navegação interna do único módulo `sinapses`. Usar somente IDs, premissas e relações explícitos, exibir separadamente fonte do estudo, hipótese e conclusão; falhar fechado para registros excluídos/duplicados; não criar novas conexões por inferência. Isso operacionaliza o mestre/Revisão002 sem alterar normativamente requisitos ou autorizações. Evidências Web #595, release 47276653888 e [documento de produto](docs/EVOLUCAO_INVESTIGACAO_ORIENTADA.md). R07/R10 parciais e banco Wiki real pendente.

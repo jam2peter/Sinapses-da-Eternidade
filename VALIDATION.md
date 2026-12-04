@@ -52,3 +52,6 @@ T07b VALIDATED no escopo inicial de desenvolvimento (02/12/2026, 16:47 BRT): PR 
 
 
 04/12/2026: Web #574 merge 5deef3dafa551fa6a0fe97fc39dc56b646dd6ce2, run 47257492156, readback 0.3.48 e seleção/hash sinapses 1.3.0 PASS, 19/19. Busca, caminhos e preflight sintético PASS. Sinapses #23/#24, CI 47257108096 e 47257664745, 21 testes finais PASS, regressão 47257724926/47257724822. Acervo 23 textos, 18 figuras ausentes, fixture de dedup PASS. Sem teste real de grants específico, migração ou aceite adicional. [PROGRESS.md](PROGRESS.md).
+
+
+04/12/2026: M06 47259944682 16 PASS por motor; regressão 47260242453 completed/success; 47260242484 completed/success; 47260242465 in_progress/pendente. M05 Web 47260195149 e 47260330553 PASS, 18/18; regressão 47260426417 completed/success; 47260426314 completed/success. Sem aceite integral adicional.

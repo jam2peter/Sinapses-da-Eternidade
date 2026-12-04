@@ -20,3 +20,6 @@ Atualize o inventário com caminho, SHA, testes, escopo e limitações a cada en
 
 ## Revisão 002
 Marcos cumulativos M01–M05 e G01, com estados e evidências não duplicados: [PROGRESS.md](PROGRESS.md). O inventário E00–E13 é histórico, não confundir com o módulo atual. Staging #23/#24 integrado; quatro marcos funcionais de código ativo no Sinapses 1.3.0.
+
+
+Rev002 M06 — app/manager/SchemaV1.php e VersionedStore.php, #25, CI 47259944682. M05 ampliado — Web #578 manifesto e recuperação de 18 SVG, sem novo marco duplicado. Ver PROGRESS.md.

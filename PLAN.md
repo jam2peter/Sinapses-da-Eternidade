@@ -33,3 +33,6 @@ T19 VALIDATED: PR #17 integrado 4113a2e5864dc6ef0a22afdd7acc080540844a1f; matriz
 
 
 04/12/2026 — Planejamento Rev002 vigente: [PROGRESS.md](PROGRESS.md). Prioridade paralela: preflight Wiki real e migração/CRUD isolados, recuperação das 18 figuras e situação ativa de 16 estudos, busca semântica, bibliografia e ACL. Release 1.3.0 ativa; não repetir publicação de código idêntico. Sem novos custos, sem login paralelo.
+
+
+Rev002: M06 schema/store integrado e M05 mídia recuperada. Prioridade: adaptador Manager, ACL e preflight real; pacote de mídia e reconciliação editorial. Ver PROGRESS.md.

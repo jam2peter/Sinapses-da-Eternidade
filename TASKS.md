@@ -34,3 +34,6 @@ Escolha automaticamente a tarefa READY de maior impacto sem sobreposição. Se T
 
 ## Fila Rev002 — 04/12/2026
 T03 substituído na arquitetura atual pelo preflight Wiki do módulo; código ativo, prova de execução real/grants pendente. T19/T07a/T20 legados históricos, não criar login ou app paralelo. R11 texto e caminhos em produção, semântica e arquivos pendentes. Staging acervo #23/#24 validado no snapshot, recuperar 18 mídias e reconciliar 16 estudos; sem publicação automática. READY: migração versionada e CRUD Manager em CI efêmero, acervo, ACL, bibliografia. Ver [PROGRESS.md](PROGRESS.md).
+
+
+T05-dev Rev002: schema/store #25 CI validada e main integrada; T05-prod pendente. T08-acervo: 18 SVG verificados, staging e manifesto Web #578; integração ao runtime, estado vivo e demais mídias pendentes. READY: adaptador Manager/ACL e pacote de mídia. Não reativar login legado.

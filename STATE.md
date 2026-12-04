@@ -60,3 +60,6 @@ T07b VALIDATED no escopo inicial de desenvolvimento (02/12/2026, 16:47 BRT): PR 
 
 ## 04/12/2026 — revisão 002
 Estado vigente e comparativo cumulativo: [PROGRESS.md](PROGRESS.md). Manager 0.3.48/Sinapses 1.3.0 ativo, release 47257492156, 19/19 íntegros. Acervo staging #23/#24 integrado, 23 textos, 18 figuras ausentes; sem importação de produção. 1/18 histórico, 5,56%.
+
+
+Ciclo 04/12: schema M06 integrado #25 e recuperação M05 Web #578 integrada. Seis marcos funcionais testados e integrados, quatro ativos, 1/18 histórico. Regressões e evidências em PROGRESS.md.

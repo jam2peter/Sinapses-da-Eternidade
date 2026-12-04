@@ -54,4 +54,5 @@ jobs:
           set -euo pipefail
           php -l app/manager/SchemaV1.php
           php -l app/manager/VersionedStore.php
+          php -l app/manager/InvestigationService.php
           php tests/manager/schema.php

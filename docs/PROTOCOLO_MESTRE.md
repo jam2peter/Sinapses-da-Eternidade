@@ -1,4 +1,6 @@
 # SINAPSES DA ETERNIDADE
+
+> **Vigência:** [Revisão 002 — transição normativa](REVISAO_002.md) e PDC-001 prevalecem sobre disposições anteriores conflitantes. Registros históricos não autorizam implantação paralela, novo login ou credenciais fora do cofre Manager.
 ## Protocolo mestre de desenvolvimento e gestão do conhecimento
 **Revisão 001**
 

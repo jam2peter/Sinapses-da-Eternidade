@@ -1,5 +1,7 @@
 # Sinapses da Eternidade — Instruções permanentes do projeto
 
+> **Vigência:** [Revisão 002 — transição normativa](docs/REVISAO_002.md) e PDC-001 prevalecem sobre disposições anteriores conflitantes. Registros históricos não autorizam implantação paralela, novo login ou credenciais fora do cofre Manager.
+
 **Revisão:** 001  
 **Finalidade:** inicialização, continuidade e governança das sessões de trabalho.  
 **Idioma:** português brasileiro.

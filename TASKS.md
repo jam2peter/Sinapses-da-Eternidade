@@ -1,4 +1,6 @@
 # Fila de tarefas
+
+> **Vigência:** [Revisão 002 — transição normativa](docs/REVISAO_002.md) e PDC-001 prevalecem sobre disposições anteriores conflitantes. Registros históricos não autorizam implantação paralela, novo login ou credenciais fora do cofre Manager.
 Estados: READY, IN_PROGRESS, BLOCKED, VALIDATED, PENDING. Não marque VALIDATED sem evidência.
 | ID | Entrega | Dependência | Estado | Evidência / condição de aceite |
 |---|---|---|---|---|

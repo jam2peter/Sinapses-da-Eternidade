@@ -1,5 +1,7 @@
 # Inventário de requisitos e análise inicial de lacunas
 
+> **Vigência:** [Revisão 002 — transição normativa](REVISAO_002.md) e PDC-001 prevalecem sobre disposições anteriores conflitantes. Registros históricos não autorizam implantação paralela, novo login ou credenciais fora do cofre Manager.
+
 Data: 02/12/2026. Fase 01. Issue #2. Fonte normativa: [protocolo mestre revisão 001](PROTOCOLO_MESTRE.md), commit e4fe9880399038830889babe7d80efc4697f623b. Base técnica: snapshot inicial 51b447f41d850ed583f23671eda942e9ec6a13f3. Auditoria estática seletiva, não teste funcional. "Parcial" indica evidência no código, não homologação; "não verificado" não implica inexistência. Prioridade P0 = integridade e fundação; P1 = produto operacional; P2 = evolução. Priorização proposta, sem reduzir o escopo normativo.
 
 | ID | Requisito | Seção | Prioridade | Estado inicial | Critério de aceite |

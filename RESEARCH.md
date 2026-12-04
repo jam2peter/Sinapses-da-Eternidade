@@ -9,3 +9,5 @@ Para cada estudo registrar pergunta, data, referência permanente, resultado, li
 
 ## Pesquisa R10 — 04/12/2026
 Pergunta: é possível persistir e revisar investigações sem alterar Wiki nem criar login paralelo? Resultado técnico: serviço interno para VersionedStore com inspection gate, revisão otimista, referências pró/contra e autorização por callback; PR #29 e testes efêmeros 47278660803 PASS. Limite: não foi verificada a integração à sessão do Manager nem os privilégios Wiki reais. Próxima pesquisa: contrato de ACL/auditoria do Manager. Fonte docs/INVESTIGATION_SERVICE.md.
+
+- **04/12/2026 — investigação de empacotamento e fronteira SQL:** como integrar M09 ao Manager sem require em runtime e sem autorização de DDL? Solução implementada e testada: copiar fontes com SHA de blob rastreável para sinapses-store.inc e injetar no build; adicionar inspeção de cofre/identidade/SELECT 1/grants/ledger com estados fixos. Limitação: testes de conexão apenas sintéticos, nenhuma credencial Wiki viva usada. Referências docs/M10_STORE_BUNDLE.md, Web #599. Próxima pesquisa: contrato de identidade e ACL durável do Manager e backup/restore.

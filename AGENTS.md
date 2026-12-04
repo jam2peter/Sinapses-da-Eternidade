@@ -1,5 +1,7 @@
 # Instruções para agentes
 
+> **Vigência:** [Revisão 002 — transição normativa](docs/REVISAO_002.md) e PDC-001 prevalecem sobre disposições anteriores conflitantes. Registros históricos não autorizam implantação paralela, novo login ou credenciais fora do cofre Manager.
+
 - Múltiplas entregas verificáveis por ciclo quando houver capacidade, com issue, commit, testes e evidências; não encerrar após uma única entrega se houver tarefas executáveis.
 - EST-000 é o alicerce; não inventar conexões. Distinguir fonte, tradição, análise e hipótese.
 - Preservar histórico, IDs, revisões, aprovação editorial e links. Não incluir EST-022 ou EST-023 em novas publicações; os registros históricos permanecem preservados.

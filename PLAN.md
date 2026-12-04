@@ -1,4 +1,6 @@
 # Planejamento dinâmico
+
+> **Vigência:** [Revisão 002 — transição normativa](docs/REVISAO_002.md) e PDC-001 prevalecem sobre disposições anteriores conflitantes. Registros históricos não autorizam implantação paralela, novo login ou credenciais fora do cofre Manager.
 Revisão operacional 001 — 02/12/2026. Especificação: [PROMPT.md](PROMPT.md) e [protocolo vigente](docs/PROTOCOLO_MESTRE.md); rotina: [execução autônoma](docs/PROTOCOLO_EXECUCAO_AUTONOMA.md). Roadmap detalhado em [docs/ROADMAP.md](docs/ROADMAP.md), requisitos R01–R18 em [docs/REQUISITOS.md](docs/REQUISITOS.md). A execução segue dependências, não datas arbitrárias.
 
 | Fase | Entrega | Dependência | Situação |

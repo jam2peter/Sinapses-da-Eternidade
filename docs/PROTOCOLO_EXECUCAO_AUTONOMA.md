@@ -1,5 +1,7 @@
 # Protocolo de execução autônoma contínua
 
+> **Vigência:** [Revisão 002 — transição normativa](REVISAO_002.md) e PDC-001 prevalecem sobre disposições anteriores conflitantes. Registros históricos não autorizam implantação paralela, novo login ou credenciais fora do cofre Manager.
+
 **Revisão 001 — aprovado pelo proprietário em 02/12/2026.** Complementa o protocolo mestre sem substituir requisitos de segurança, privacidade, validação ou aprovação editorial/publicação.
 
 ## 1. Objetivo principal

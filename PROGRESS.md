@@ -1,4 +1,73 @@
-# Evolução acumulada — Sinapses da Eternidade
+# Evolução cumulativa — Sinapses da Eternidade
+
+**Ciclo M10 (04/12/2026, BRT)** — backend M09 incorporado e inspeção segura do armazenamento no Manager. Revisão 002 e PDC-001 revisão 001 vigentes; nenhum critério relaxado. **Web PR #599**, merge `e1b6184817bc08f880e5019a3c2cdcc8ec6ea173`, módulo `sinapses 1.6.0`, Manager `0.3.65`. [Readback OIDC 47315377059](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47315377059) **success** com `JPM_MODULE_SELECTION sinapses 1.6.0 1.6.0 True False`. **M10 não significa CRUD produtivo ou migração Wiki.**
+
+## Contagem cumulativa de marcos distintos
+
+| Indicador | Anterior M09 | Avanço neste ciclo | Acumulado M10 |
+|---|---:|---:|---:|
+| Marcos funcionais implementados | 9 | +1 (M10) | 10 |
+| Marcos com testes aprovados | 9 | +1 (M10) | 10 |
+| Marcos integrados à main Sinapses ou Web | 9 | +1 (M10) | 10 |
+| Marcos funcionais com código selecionado/ativo comprovado no Manager | 6 | +1 (M10) | 7 |
+| Marco normativo G01 (separado) | 1 | +0 | 1 |
+| Requisitos integralmente homologados | 1/18 | +0 | 1/18 |
+| Homologação integral | 5,56% | +0,00 ponto percentual | 5,56% |
+
+**Escopo:** M10 é a inspeção autônoma de **estrutura versionada de investigações** e o empacotamento do backend do módulo, diferente do M04 (verificação básica de conexão e grants), M06 (SchemaV1/VersionedStore de desenvolvimento), M08 (dossiê legível) e M09 (CRUD de biblioteca somente em desenvolvimento). O empacotamento do M09 **não conta outra vez** como CRUD criado. Seleção ativa atesta presença/execução do módulo 1.6.0, mas o fluxo de escrita e conexão real Wiki não foram exercitados.
+
+## Marcos M01–M10 — estado acumulado
+
+| Marco | Estado em M10 | Evidência |
+|---|---|---|
+| M01 — universo 3D/2D | Código ativo preservado | release Web 47315377059 |
+| M02 — pesquisa PT/HE | Código ativo preservado | release Web 47315377059 |
+| M03 — caminhos e proveniência | Código ativo preservado | release Web 47315377059 |
+| M04 — preflight Wiki anterior | Código ativo, conexão real não homologada | Web #575 e 47315377059 |
+| M05 — staging 23 textos/18 SVG | Main, não runtime dependente | Sinapses #23/#24 e Web #578 |
+| M06 — SchemaV1/VersionedStore | Integrado/testado em desenvolvimento | Sinapses #25, 47259944682 |
+| M07 — galeria autoportante | Código ativo da 1.6.0 | Web #580/#583, 47315376292 |
+| M08 — dossiê de leitura | Código ativo da 1.6.0 | Web #595, 47315377059 |
+| M09 — CRUD interno VersionedStore/InvestigationService | Código de backend agora embarcado, **sem UI ou mutação ativa** | Sinapses #29, 47278660803; Web #599 |
+| M10 — inspeção versionada e pacote único | **Integrado, testado, selecionado em produção**; diagnóstico requer POST autenticado, ainda não executado no Wiki real | Web #599, runs 47315282865/47315282744/47315282894 e 47315377059 |
+
+## Matriz cumulativa R01–R18 — anterior, delta e estado acumulado
+
+| ID | Estado anterior | Avanço do ciclo | Estado acumulado e pendências |
+|---|---|---|---|
+| R01 | Parcial: módulo único, armazenamento M09 só em desenvolvimento | Cópia versionada do backend embutida no módulo sem fonte externa em runtime | Parcial: instalação limpa total e dados SQL vivos |
+| R02 | Parcial: nós com persistência testada mas não UI Manager | Sem novo CRUD de nós | Parcial: CRUD de nós, tipos e metadados pela UI |
+| R03 | Parcial: histórico e revisão esperada no store M09 | Classes de revisão entregues no bundle, sem rotas de escrita | Parcial: editar/restaurar e controlar concorrência em produção |
+| R04 | Parcial: galeria offline 18 SVG/6 ativos | Bundle de mídia preservado; regressão sala limpa PASS | Parcial: uploads, licenças e vínculos N:N |
+| R05 | Parcial: referências do estudo e evidência em M09 | Nenhuma importação/exportação nova | Parcial: DOI/ISBN, ABNT/RIS/BibTeX/CSL-JSON |
+| R06 | Parcial: grafo e relações em interface | Store de sinapses empacotado, sem CRUD acessível | Parcial: CRUD de sinapses e revisão funcional |
+| R07 | Parcial: separação de hipóteses/conclusões M08/M09 | No backend incluído, drafts seguem não aprovados | Parcial: refutação e revisão editorial reais |
+| R08 | Parcial: grafo 3D/2D e caminhos | Sem alteração do grafo | Parcial: filtros, histórico e escala |
+| R09 | Pendente: IA assistiva rastreável | Sem alteração | Pendente: sugestão com proveniência, revisão humana |
+| R10 | Parcial: dossiê ativo e serviço de janela testado fora do módulo | Backend de janelas incorporado à 1.6.0; diagnóstico interno de prontidão adicionado | Parcial: CRUD com sessão, ACL e auditoria; SQL Wiki real |
+| R11 | Parcial: busca PT/HE, caminhos | Sem alteração funcional | Parcial: semântica, indexação de arquivos e similaridade |
+| R12 | Parcial: editorial/TTS | Sem mudança editorial | Parcial: aprovações e impacto de revisão |
+| R13 | Parcial: UI única responsiva | Diagnóstico em Administração interna, sem submenu Manager | Parcial: PWA/móvel e CRUD responsivo |
+| R14 | Parcial: stack experimental homologada em bancos efêmeros | Backend versão fixa no build, sem dependências remotas | Parcial: benchmark final e implantação por stack |
+| R15 | Parcial: cofre Manager, preflight, ACL injetável ainda sem integração HTTP | Novo POST CSRF, status sanitizado, audit de diagnóstico; sem acesso a mutação | Parcial: ACL por registro e auditoria persistida das alterações |
+| R16 | Parcial: schema/store em CI, sem Wiki real | SchemaV1::inspect disponível no bundle somente após identidade/grants; não executa DDL | Parcial: grants/backup/migração/restauração real |
+| R17 | Parcial: CI/ OIDC e 1.5.0 ativa | 1.6.0 release OIDC, HTTPS readback, HTTP200 sync, integridade e seleção PASS | Parcial: CRUD, instalação limpa total e aceite integral |
+| R18 | Aceite histórico R18 | Checkpoint e ledger M10 versionados; sem novo requisito concluído | Aceite histórico preservado; auditoria final pendente |
+
+## Evidências M10 — desenvolvimento, integração, implantação
+
+- **Origem:** Sinapses `app/manager/SchemaV1.php` blob `5b70551e81c2765f1e49e0470aa7eba2ac3e3665`, `VersionedStore.php` blob `7657572958fcf8d5156c1bc017868c1d5ad84c68`, `InvestigationService.php` blob `16695b89ce5eebdf6873f14b9f2d647aefb90ab5`. Cópia compilável Web `sinapses-store.inc` blob `267e62cf58edde2d424f5c0f95c39ab7d7e85f6d`, injetada no build, não importada por runtime; requisitos de namespace adaptados.
+- **CI de PR Web #599**, head `0bf5158a849970b1a79d29bc633a4cffc8d5144b`: [interface 47315282865](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47315282865) success `JPM_SINAPSES_STORE_PREFLIGHT=PASS`, [galeria 47315282744](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47315282744) success `JPM_SINAPSES_STORE_BUNDLE=PASS` e `SINAPSES_CLEAN_ROOM_MEDIA=PASS`; [ECC 47315282894](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47315282894) success. Ausência/ambiguidade de cofre, grants insuficientes, identidade e `SELECT 1`, erros e XSS sanitizados, CSRF validado em fixtures.
+- **Merge Web main:** `e1b6184817bc08f880e5019a3c2cdcc8ec6ea173`. **Release OIDC [47315377059](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47315377059)** completed/success, `JPM_RELEASE_READBACK=PASS 0.3.65 7666e85cb0961d3798fd18fa4ca80862c0e4845d34d3db4bdc20e82e0d1af831`; `JPM_MODULE_SYNC_ATTEMPT=1 HTTP_200`; `JPM_MODULE_SYNC_LIVE=PASS 0.3.65 19`; `JPM_MODULE_SELECTION sinapses 1.6.0 1.6.0 True False`; `JPM_MODULE_INTEGRITY_LIVE=PASS 17 19`.
+- **Limites:** teste da conexão Wiki real `SELECT 1`, grants e inspeção do esquema exigem acionar o botão na Administração autenticada; nenhum resultado vivo neste ciclo. Nunca executar DDL ou ativar escrita até backup, controle de privilégios, autorização e QA. **Não há CRUD das janelas habilitado no módulo**, nem ACL/auditoria por registro ativadas. Nenhuma modificação de tabela Wiki, dado editorial, origem EST-000, publicações EST-022/023 ou login. Duração ativa mensurada: desconhecida. Meta operacional de 1 requisito integral novo não atingida.
+
+## Próximo READY
+
+R10/R15/R16: conectar a `SdInvestigationService` à identidade/ACL/auditoria oficial do Manager e persistência Wiki somente após `SELECT 1`, grants, backup/restore e autorização explícita. Definir mapeamento de IDs editoriais para UUID sem falsificar fontes; implementar UI de CRUD/testes de segurança, concorrência e instalação limpa. Em paralelo, biblioteca e reconciliação de estudos/mídia com proveniência, seis domínios, EST-000 preservado, EST-022/023 excluídos do ativo. **R01–R18: 1/18, 5,56%, +0,00 p.p.**
+
+---
+
+## Histórico preservado — ciclo M09 e anteriores
 
 **Ciclo:** 04/12/2026 BRT — persistência versionada de janelas (M09) em desenvolvimento. **Governança:** mestre 001, Revisão 002, PDC-001. **Código:** [Sinapses PR #29](https://github.com/jam2peter/Sinapses-da-Eternidade/pull/29), merge `774bc47f2d6c0a7b85caeb67b3fa5836f3349c1c`. Sinapses 1.5.0 continua a versão ativa comprovada no Manager pelo ciclo M08; **M09 não foi implantado nem conectado ao cofre Wiki vivo**.
 

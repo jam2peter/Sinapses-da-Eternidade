@@ -1,5 +1,69 @@
 # Evolução acumulada — Sinapses da Eternidade
 
+**Ciclo:** 04/12/2026 BRT — persistência versionada de janelas (M09) em desenvolvimento. **Governança:** mestre 001, Revisão 002, PDC-001. **Código:** [Sinapses PR #29](https://github.com/jam2peter/Sinapses-da-Eternidade/pull/29), merge `774bc47f2d6c0a7b85caeb67b3fa5836f3349c1c`. Sinapses 1.5.0 continua a versão ativa comprovada no Manager pelo ciclo M08; **M09 não foi implantado nem conectado ao cofre Wiki vivo**.
+
+## Indicadores cumulativos sem duplicação
+
+| Indicador e escopo | Antes (M08) | Avanço do ciclo | Acumulado |
+|---|---:|---:|---:|
+| Marcos funcionais implementados | 8 | +1 (M09) | 9 |
+| Marcos funcionalmente testados (escopo correspondente) | 8 | +1 (M09) | 9 |
+| Marcos integrados na main de desenvolvimento ou runtime | 8 | +1 (M09) | 9 |
+| Marcos de código com seleção ativa comprovada no Manager | 6 | +0 | 6 |
+| Marco normativo G01 | 1 | +0 | 1 |
+| Requisitos integralmente homologados | 1/18 | +0 | 1/18 |
+| Homologação integral | 5,56% | +0,00 p.p. | 5,56% |
+
+**M09** é o serviço funcional novo de investigação versionada e controlada por autorização injetada, **não** reimplementação do SchemaV1/VersionedStore (M06), nem do dossiê de leitura (M08). CI SQL efêmero não representa ativação do código no Manager ou permissão de migração. Critérios de R01–R18 preservados.
+
+| Marco | Estado atual | Evidência |
+|---|---|---|
+| M01–M04 | Código ativo no Manager 1.5.0 (M04 preflight real não homologado) | Release 47276653888 |
+| M05 | Staging independente do acervo | Sinapses #23/#24, Web #578 |
+| M06 | SchemaV1/VersionedStore integrados e testados em desenvolvimento; fora do runtime | Sinapses #25, 47259944682 |
+| M07 | Galeria do bundle 1.5.0 selecionada | 47276653888, 47276476480 |
+| M08 | Dossiê de perguntas no módulo ativo 1.5.0 | Web #595, 47276653888 |
+| M09 | Serviço de investigação versionada **em desenvolvimento**, não runtime Manager | Sinapses #29, 47278660803/47278660929/47278660819 |
+
+## Matriz de requisitos R01–R18 — antes / avanço / acumulado
+
+| ID | Estado anterior | Avanço deste ciclo | Estado acumulado e pendências |
+|---|---|---|---|
+| R01 | Parcial: módulo único e schema isolado em desenvolvimento | Serviço novo não cria app ou banco separado | Parcial: instalação limpa e integração Wiki real |
+| R02 | Parcial: nós ainda sem CRUD no Manager | Serviço exige nós de origem tipados, não cria editor de nós | Parcial: CRUD de nós e tipos |
+| R03 | Parcial: histórico em store de desenvolvimento | Revisões otimistas e histórico imutável das janelas testados em 2 bancos | Parcial: dedup, concorrência real, edição em massa, ACL no Manager |
+| R04 | Parcial: 18 SVG e galeria 6 ativa | Sem avanço de mídia | Parcial: upload, vínculo N:N/licença |
+| R05 | Parcial: referências pesquisáveis no dossiê | Evidências exigem referência UUID presente; evita referência fantasma | Parcial: interoperabilidade e citação formal |
+| R06 | Parcial: sinapses com caminho em interface | Sem CRUD adicional | Parcial: persistência e tipos |
+| R07 | Parcial: hipóteses distintas de fatos | Campo aberto não pode virar prova/approved automaticamente; refutação estruturada pendente | Parcial: revisão epistemológica e evidências duráveis no Manager |
+| R08 | Parcial: 3D/2D e caminhos | Sem alteração visual | Parcial: filtros e carga |
+| R09 | Pendente: IA rastreável | Sem inferência por IA | Pendente: sugestão com fonte e aprovação |
+| R10 | Parcial: dossiês somente leitura em runtime | CRUD interno em CI: criar/revisar/ler/histórico, evidência pró/contra, ACL injetável | Parcial: formulário/rotas no Manager, grants Wiki, ACL/auditoria reais |
+| R11 | Parcial: busca textual/caminhos | Sem novo motor de busca | Parcial: similaridade/semântica/arquivos |
+| R12 | Parcial: editorial/TTS | Sem publicação automática | Parcial: aprovações e impacto |
+| R13 | Parcial: navegação responsiva | Backend sem mudança de PWA | Parcial: móveis/PWA |
+| R14 | Parcial: stack testada | Compatibilidade nova MariaDB e MySQL de serviço de janelas confirmada CI | Parcial: desempenho real e stack final |
+| R15 | Parcial: identidade Manager e preflight | ACL deny-by-default injetável e provas negativas em CI; nenhuma sessão paralela | Parcial: identidade/CSRF/auditoria em runtime |
+| R16 | Parcial: schema/store experimentais | Inspeção somente leitura de schema/ledger e rollback transacional CI PASS | Parcial: Wiki real, backup/restore integral e isolamento |
+| R17 | Parcial: release runtime 1.5.0 e CI | Nova biblioteca PR #29 integrada; CI/ECC e matriz ambos bancos PASS | Parcial: integrar ao bundle, seleção/HTTPS e homologação |
+| R18 | Aceite histórico 1/18 | Registros de governança deste ciclo | Aceite histórico preservado; auditoria final pendente |
+
+## Evidência e bloqueios
+
+- SchemaV1 agora possui `inspect` estritamente de leitura e fail-closed de integridade/ledger sem DDL.
+- `InvestigationService` oferece CRUD interno de janelas privadas: cria UUID, questionamento, origens com FKs, argumentos pró/contra vinculados a referências, conclusão apenas provisória, histórico append-only e revisão esperada. Identidade e ACL são callbacks exigidos do Manager confiável; não contém autenticação ou endpoint público.
+- GitHub Actions [schema MySQL+MariaDB 47278660803](https://github.com/jam2peter/Sinapses-da-Eternidade/actions/runs/47278660803): `SINAPSES_INVESTIGATION_STORE=PASS`, `SINAPSES_MANAGER_SCHEMA_V1=PASS`, verificadas autorização negada, identidade, não promoção a conhecimento aprovado, transações, hashes e sentinela Wiki de teste. [CI 47278660929](https://github.com/jam2peter/Sinapses-da-Eternidade/actions/runs/47278660929) e [ECC 47278660819](https://github.com/jam2peter/Sinapses-da-Eternidade/actions/runs/47278660819) success no SHA `2bc7294efd64cc50e3783d4298b47bd89b4b718d`.
+- Sem nova versão Sinapses do bundle, sem sincronização em runtime do M09, sem SQL nem credencial Wiki real, sem publicação editorial, sem novo custo. O Manager main evoluiu paralelamente; não alterar produção para testar bibliotecas.
+- Meta PDC de um requisito integral homologado por ciclo não atingida: **1/18, 5,56%**, 17 grupos sem homologação integral.
+
+## Próximo READY
+
+Integrar a classe aprovada ao pacote autossuficiente Manager sob autorização da sessão oficial, CSRF, ACL por registro e auditoria append-only; garantir build sem dependência runtime de GitHub/legado e teste de instalação limpa. Separadamente, pré-vistoria real do perfil Wiki (SELECT 1 e grants) sem DDL antes de migração autorizada; conciliação do acervo e bibliografia continuam. Ver [docs/INVESTIGATION_SERVICE.md](docs/INVESTIGATION_SERVICE.md).
+
+---
+
+## Registro histórico preservado — M08 / Sinapses 1.5.0 (não é o ciclo mais recente)
+
 **Ciclo:** 04/12/2026 BRT — investigação orientada à pergunta, Manager 0.3.58 / Sinapses 1.5.0. **Normas:** Revisão 002 e PDC-001. **Registro de código:** [Web PR #595](https://github.com/jam2peter/JamPeter-Web-Infrastructure/pull/595), main `86ce741ffb2df1ed0db73457920f3f343e6c7260`; **governança:** [Sinapses PR #27](https://github.com/jam2peter/Sinapses-da-Eternidade/pull/27), main `6463de96913561a4aa696cff246e5609f79ba131`. A meta operacional de pelo menos um requisito **integralmente homologado** por ciclo **não foi cumprida**; entrega funcional M08 aprovada e ativada não é equivalente a R10 ACCEPTED.
 
 ## Indicadores cumulativos: marcos funcionais distintos

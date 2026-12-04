@@ -24,6 +24,7 @@ class AcervoStagingTests(unittest.TestCase):
             for ident in ("EST-022", "EST-023"):
                 self.assertEqual(by[ident]["state"], "historical_excluded")
             self.assertEqual(result["counts"]["sample_confirmed"], 5)
+            print("SINAPSES_ACERVO_COUNTS=" + json.dumps(result["counts"], sort_keys=True))
             for record in result["articles"]:
                 self.assertEqual(mod.sha((out / record["file"]).read_bytes()), record["sha256"])
             for figure in result["figures"]:
@@ -37,6 +38,39 @@ class AcervoStagingTests(unittest.TestCase):
                 mod.stage(ROOT, out)
             other = Path(tmp) / "bundle2"
             self.assertEqual(result, mod.stage(ROOT, other))
+
+
+    def test_verified_media_deduplication_and_tamper_rejection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root"
+            dep = root / "deployments"
+            (dep / "estudos").mkdir(parents=True)
+            (dep / "estudos-acervo").mkdir()
+            (dep / "media").mkdir()
+            data = b"\x89PNG\r\n\x1a\nsynthetic-integrity-fixture"
+            digest = mod.sha(data)
+            asset = dep / "media" / "a.png"
+            asset.write_bytes(data)
+            def article(ident):
+                return {"id": ident, "revision": 1, "publishedAt": "fixture",
+                        "sections": [{"paragraphs": ["synthetic"]}], "figures": []}
+            foundation = article("EST-000")
+            foundation["figures"] = [{"id": "a", "src": "../media/a.png", "sha256": digest}]
+            (dep / "estudos-acervo/foundation.json").write_bytes(mod.canonical(foundation))
+            articles = [article(x) for x in sorted(mod.CONFIRMED_SAMPLE - {"EST-000"})]
+            articles[0]["figures"] = [{"id": "b", "src": "../media/a.png", "sha256": digest}]
+            (dep / "estudos/catalog.json").write_bytes(mod.canonical({"articles": articles, "externalArticles": []}))
+            out = Path(tmp) / "bundle"
+            result = mod.stage(root, out)
+            self.assertEqual(result["counts"]["figures_verified"], 2)
+            self.assertEqual(len(list((out / "media").iterdir())), 1)
+            self.assertEqual((out / "media" / digest).read_bytes(), data)
+            self.assertEqual(out.stat().st_mode & 0o777, 0o700)
+            asset.write_bytes(b"tampered")
+            bad = Path(tmp) / "bad"
+            with self.assertRaisesRegex(ValueError, "figure digest mismatch"):
+                mod.stage(root, bad)
+            self.assertFalse(bad.exists())
 
     def test_reject_paths_outside_snapshot_and_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:

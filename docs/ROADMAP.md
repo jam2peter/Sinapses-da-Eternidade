@@ -18,3 +18,6 @@ O snapshot anterior é referência reutilizável, não homologação. Gates de s
 Atualização F01: inventário, diagnóstico documental e matriz comparativa entregues. Restam evidências de CI/host/estado vivo (#1) e piloto técnico isolado (#2). F02 não iniciada formalmente.
 
 Atualização 02/12/2026: por decisão do proprietário, F02–F10 podem avançar com MariaDB em ambiente de desenvolvimento/homologação independente (T17 validada). T18 inicia modelo de dados versionado. A conexão ao banco definitivo, migração e gates de integração permanecem em F11, sem bloquear desenvolvimento. Não equivale a aprovação de produção.
+
+## Rev002 — evolução F02/F09 (M09, 04/12/2026)
+Serviço de janelas versionadas com inspeção somente leitura aprovado em PR #29, merge 774bc47f2d6c0a7b85caeb67b3fa5836f3349c1c, CI SQL MariaDB/MySQL 47278660803 PASS. Próximo F03: integrar pacote Manager com sessão/ACL/CSRF/auditoria e CRUD por janela; F11 continua gate para diagnóstico Wiki real, migração autorizada, recuperação e produção. Homologação integral R01–R18 inalterada 1/18. Ver PROGRESS.md.

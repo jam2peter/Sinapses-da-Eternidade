@@ -36,3 +36,6 @@ T19 VALIDATED: PR #17 integrado 4113a2e5864dc6ef0a22afdd7acc080540844a1f; matriz
 
 
 Rev002: M06 schema/store integrado e M05 mídia recuperada. Prioridade: adaptador Manager, ACL e preflight real; pacote de mídia e reconciliação editorial. Ver PROGRESS.md.
+
+## Prioridade atual — após deploy Sinapses 1.5.0 (04/12/2026)
+Diagnóstico do gateway 503 deixou de bloquear a seleção no run 47276653888: `JPM_MODULE_SYNC_LIVE=PASS` e sinapses 1.5.0 ativo. Dossiê M08 R10/R07 entregue parcialmente; objetivo do produto respondido e documentado em [EVOLUCAO_INVESTIGACAO_ORIENTADA](docs/EVOLUCAO_INVESTIGACAO_ORIENTADA.md). Próximo READY: F02/F03/F09 — integrar persistência versionada e CRUD de investigações no único módulo Manager, com ACL/auditoria da identidade oficial e CI efêmero. Executar em paralelo F04/F05 reconciliação de acervo e bibliografia. F11 banco Wiki real, restore integral, sala limpa e mobile seguem bloqueados até prova específica; sem login paralelo, novos custos ou quebra de gates. Ver [PROGRESS](PROGRESS.md) e [checkpoint M08](CHECKPOINTS/2026-12-04-m08-investigacao-release-150.md). Meta de um requisito integral ACCEPTED por ciclo não atingida; não reduzir critérios.

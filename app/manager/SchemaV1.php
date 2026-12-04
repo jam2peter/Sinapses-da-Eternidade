@@ -72,6 +72,25 @@ SQL;
         return $name;
     }
     public static function checksum():string{return hash('sha256',self::SQL);}
+    /**
+     * Read-only runtime gate. Validates the installed schema and migration
+     * ledger without acquiring a DDL lock, creating tables or using Wiki data.
+     * Credentials and privileges must be checked by the trusted Manager first.
+     */
+    public static function inspect(PDO $db,string $expectedDatabase):string{
+        self::need(!$db->inTransaction(),'INSPECTION_TRANSACTION_ACTIVE');
+        $db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+        $db->setAttribute(PDO::ATTR_EMULATE_PREPARES,false);
+        self::need(hash_equals($expectedDatabase,self::database($db)),'DATABASE_MISMATCH');
+        $present=self::present($db);
+        self::need($present!==[],'SCHEMA_NOT_INSTALLED');
+        self::verify($db,$present);
+        $rows=self::rows($db,'SELECT version_no,sha256 FROM sinapses_schema_migrations');
+        self::need(count($rows)===1&&(int)$rows[0]['version_no']===1&&
+            is_string($rows[0]['sha256'])&&hash_equals(self::checksum(),$rows[0]['sha256']),
+            'MIGRATION_LEDGER_MISMATCH');
+        return 'verified';
+    }
     private static function present(PDO $db):array{
         $rows=self::rows($db,'SELECT TABLE_NAME, TABLE_TYPE, ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()');
         $out=[];

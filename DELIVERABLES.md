@@ -23,3 +23,6 @@ Marcos cumulativos M01–M05 e G01, com estados e evidências não duplicados: [
 
 
 Rev002 M06 — app/manager/SchemaV1.php e VersionedStore.php, #25, CI 47259944682. M05 ampliado — Web #578 manifesto e recuperação de 18 SVG, sem novo marco duplicado. Ver PROGRESS.md.
+
+
+Rev002 M07 — galeria 1.4.0 com 18 SVG no módulo autocontido, seis visíveis, Web #580 e #583, CI 47261648092/47262218177, núcleo publicado em 47261945487, seleção ativa bloqueada por 503. M05 staging mantém contagem única; detalhes em PROGRESS.md.

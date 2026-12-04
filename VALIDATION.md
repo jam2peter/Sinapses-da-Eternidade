@@ -55,3 +55,6 @@ T07b VALIDATED no escopo inicial de desenvolvimento (02/12/2026, 16:47 BRT): PR 
 
 
 04/12/2026: M06 47259944682 16 PASS por motor; regressão 47260242453 completed/success; 47260242484 completed/success; 47260242465 in_progress/pendente. M05 Web 47260195149 e 47260330553 PASS, 18/18; regressão 47260426417 completed/success; 47260426314 completed/success. Sem aceite integral adicional.
+
+
+Rev002 M07: Web #580 CI 47261648092, recomposição 47261875735, ECC success; Web #583 CI 47262218177 (SINAPSES_CLEAN_ROOM_MEDIA=PASS) e ECC 47262218169. Release Manager 47261945487 JPM_RELEASE_READBACK=PASS 0.3.51, JPM_SINAPSES_GALLERY=PASS, JPM_MODULE_SYNC=BLOCKED_HTTP_503. Sem confirmação de seleção 1.4.0. 1/18 homologação histórica.

@@ -37,3 +37,6 @@ T03 substituído na arquitetura atual pelo preflight Wiki do módulo; código at
 
 
 T05-dev Rev002: schema/store #25 CI validada e main integrada; T05-prod pendente. T08-acervo: 18 SVG verificados, staging e manifesto Web #578; integração ao runtime, estado vivo e demais mídias pendentes. READY: adaptador Manager/ACL e pacote de mídia. Não reativar login legado.
+
+
+Rev002 M07 — galeria SVG no bundle, Web #580/#583 PASS e main; seleção do módulo 1.4.0 BLOCKED por modules.sync 503. READY: resolver/diagnosticar gateway, ativação com readback, integração SQL Wiki, ACL, bibliografia. O teste de sala limpa cobre apenas a galeria.

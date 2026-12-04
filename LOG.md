@@ -25,3 +25,6 @@ Registre cada ciclo com horário, tarefa, ação, resultado, SHA/evidências, im
 
 
 - 04/12/2026: M06 #25 merge 3a7eb307724b2595152ed3e0382d0bfe80122c9a, CI 47259944682 PASS ambos motores. M05 Web #578 merge 0c7bd3490507250d5ca755390358784c131b218d, 18 SVG verificados e regressão mídia PASS. Sem deploy novo; PROGRESS.md e checkpoint.
+
+
+- 04/12/2026: galeria SVG autoportante M07 Web #580 merge bb832685205f09a56b35bdcbe8cd16fcc65698b6; 18 arquivos compilados, 6 visíveis da amostra. Sala limpa Web #583 merge 26bafd80ade6207396002b1ef5f7e29fc947bc4a, 47262218177 PASS. Release Manager 0.3.51 47261945487 readback PASS, modules.sync 503; nenhuma ativação de 1.4.0 comprovada. 7 marcos main, 4 ativos confirmados; homologação 1/18.

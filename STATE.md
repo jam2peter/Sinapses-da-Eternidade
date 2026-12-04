@@ -63,3 +63,6 @@ Estado vigente e comparativo cumulativo: [PROGRESS.md](PROGRESS.md). Manager 0.3
 
 
 Ciclo 04/12: schema M06 integrado #25 e recuperação M05 Web #578 integrada. Seis marcos funcionais testados e integrados, quatro ativos, 1/18 histórico. Regressões e evidências em PROGRESS.md.
+
+
+Ciclo 04/12 — galeria Sinapses 1.4.0 M07 integrada Web #580, clean-room parcial #583 PASS, release do núcleo Manager 0.3.51 PASS; modules.sync retornou HTTP503 e impede confirmar ativação 1.4.0. 7 marcos implementados/testados/integrados, 4 ativos comprovados, aceite histórico 1/18. Consulte PROGRESS.md.

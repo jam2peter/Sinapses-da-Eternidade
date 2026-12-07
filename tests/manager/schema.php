@@ -5,6 +5,7 @@ use Sinapses\Manager\VersionedStore;
 require __DIR__.'/../../app/manager/SchemaV1.php';
 require __DIR__.'/../../app/manager/VersionedStore.php';
 require __DIR__.'/../../app/manager/InvestigationService.php';
+require __DIR__.'/../../app/manager/InvestigationAccess.php';
 function ck(bool $ok,string $label):void{if(!$ok)throw new RuntimeException($label);echo "PASS $label\n";}
 function reject(callable $f,string $code):void{try{$f();}catch(Throwable $e){ck($e->getMessage()===$code,$code);return;}throw new RuntimeException('accepted '.$code);}
 if(getenv('SINAPSES_SCHEMA_CI')!=='1')throw new RuntimeException('CI_ONLY');
@@ -42,11 +43,13 @@ $ref='00000000-0000-4000-8000-000000000004';
 ck($store->create($ref,'reference',['title'=>'Fonte de teste','type_id'=>'book','epistemic'=>'textual_record','grounding'=>'unverified','origin'=>'human'])===1,'create citation reference');
 $principal='owner';
 $trustedPrincipal=static function()use(&$principal){return $principal;};
-$acl=static function(string $who,string $action,?array $record):bool{
-    if($who!=='owner')return false;
-    return $record===null||($record['payload']['created_by']??null)===$who;
+$grants=['owner'=>['window.create','window.read','window.write','window.history'],
+    'other-editor'=>['window.create','window.read','window.write','window.history']];
+$capabilities=static function(string $who,string $action)use(&$grants):bool {
+    return in_array($action,$grants[$who]??[],true);
 };
-$windows=new \Sinapses\Manager\InvestigationService($db,'sinapses_manager_ci',$trustedPrincipal,$acl);
+$access=new \Sinapses\Manager\InvestigationAccess($trustedPrincipal,$capabilities);
+$windows=new \Sinapses\Manager\InvestigationService($db,'sinapses_manager_ci',$access->principal(...),$access->allows(...));
 $draft=[
     'title'=>'Questão da Eternidade',
     'question'=>'Como investigar evidência e analogia?',
@@ -77,6 +80,24 @@ reject(fn()=>$windows->revise($created['id'],2,array_replace($draft,['origins'=>
 reject(fn()=>$windows->create(array_replace($draft,['origins'=>[]])),'WINDOW_INVALID_ORIGINS');
 reject(fn()=>$windows->create(array_replace($draft,['status'=>'provisional','conclusion'=>''])),'WINDOW_MISSING_PROVISIONAL_CONCLUSION');
 reject(fn()=>$windows->create(array_replace($draft,['evidence_for'=>[['reference_id'=>'unsafe','argument'=>'x']]])),'WINDOW_INVALID_EVIDENCE');
+$principal='other-editor';
+ck($access->allows('other-editor','window.create',null),'foreign editor has create capability');
+reject(fn()=>$windows->read($created['id']),'WINDOW_ACCESS_DENIED');
+reject(fn()=>$windows->history($created['id']),'WINDOW_ACCESS_DENIED');
+reject(fn()=>$windows->revise($created['id'],2,$draft),'WINDOW_ACCESS_DENIED');
+ck(!$access->allows('owner','window.read',$window),'cannot supply a different actor');
+$principal='owner';
+$grants['owner']=['window.read'];
+ck($windows->read($created['id'])['head_revision']===2,'read-only owner can still view window');
+reject(fn()=>$windows->history($created['id']),'WINDOW_ACCESS_DENIED');
+reject(fn()=>$windows->revise($created['id'],2,$draft),'WINDOW_ACCESS_DENIED');
+$badGrant=new \Sinapses\Manager\InvestigationAccess($trustedPrincipal,static fn()=>1);
+ck(!$badGrant->allows('owner','window.read',$window),'truthy value is not an explicit grant');
+$badResolver=new \Sinapses\Manager\InvestigationAccess(static fn()=>throw new RuntimeException('internal fixture'),$capabilities);
+ck($badResolver->principal()===null&&!$badResolver->allows('owner','window.read',$window),'session adapter fails closed');
+ck(!$access->allows('owner','window.publish',$window)&&!$access->allows('owner','window.read',['kind'=>'window']),'unknown capabilities and malformed window denied');
+$grants['owner']=['window.create','window.read','window.write','window.history'];
+echo "SINAPSES_INVESTIGATION_ACL=PASS\n";
 $principal='intruder';
 reject(fn()=>$windows->read($created['id']),'WINDOW_ACCESS_DENIED');
 reject(fn()=>$windows->history($created['id']),'WINDOW_ACCESS_DENIED');

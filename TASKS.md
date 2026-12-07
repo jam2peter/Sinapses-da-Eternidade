@@ -59,3 +59,9 @@ R10/R07/R15/R16 permanecem parciais. READY: adaptador de identidade Manager; REA
 - BLOCKED implantação SQL real: falta comprovante de grants Wiki, schema instalado, backup/restore e gate de migração; não executar DDL automaticamente.
 - READY independente: reconciliar 16 estudos, bibliografia e mídias, EST-000 preservado e EST-022/023 excluídos do ativo.
 Meta de 1 requisito integral novo não cumprida; preservar R01–R18.
+
+## Retomada de 07/12/2026 — M10, acervo e M11
+
+- Checkpoint M10 na main de Sinapses desde `1f0781677c6a8949f5a63addc8edc8a68064454a` (PR #31). O checkpoint é histórico, não fixa a versão atual do Manager.
+- **Acervo de 16 estudos: reconciliado no pacote.** A fonte de build Web `sinapses_acervo.py` (blob `4bb95c519cc92c1538f02cc97f6ca727fa868da6`) verifica proveniência, 21 estudos ativos (5 anteriores + 16 incorporados) e preservação do EST-000 rev.15. O [job de produção](https://github.com/jam2peter/JamPeter-Web-Infrastructure/actions/runs/47737891567/job/146362116817) registra `JPM_SINAPSES_ACERVO_IMPORT=PASS 21 5`, `JPM_SINAPSES_ACERVO_GRAPH=PASS 16 16 66` e Sinapses 2.1.1 selecionado com hash válido no Core 0.3.188. Não repetir importação; este resultado não homologa biblioteca, bibliografia ou revisão editorial. EST-022/023 ficam fora do módulo ativo.
+- **M11:** adaptador verificável de identidade/ACL em desenvolvimento no repositório técnico, sem rota ou deploy. Ver [checkpoint](CHECKPOINTS/2026-12-07-m11-investigation-access.md) e PR #32 para o estado do CI na revisão correspondente. Próximo READY: ligar à sessão Manager e aos grants reais, com erros sanitizados, autorização por entidade, proteção CSRF e auditoria de mutações testadas em banco descartável. **BLOCKED para Wiki real** até evidências de privilégios, backup/restauração, isolamento e autorização de migração. R10/R15/R16 permanecem parciais.
